@@ -44,33 +44,35 @@ theme_override_constants/separation = 4
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "Email1"
+text = "恭喜你，新同事！"
 
 [node name="Email2" type="Button" parent="ItemList" unique_id=1651672608]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "  ◀  "
+text = "数据问题修复中。"
 
 [node name="Email3" type="Button" parent="ItemList" unique_id=1039783539]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "  ◀  "
+text = "今日真理分享"
 
 [node name="Email4" type="Button" parent="ItemList" unique_id=462382124]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "  ◀  "
+text = "全新地区数据库已上线"
 
 [node name="Email5" type="Button" parent="ItemList" unique_id=1835783578]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
 text = "  ◀  "
 
 [node name="Email6" type="Button" parent="ItemList" unique_id=806943931]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
