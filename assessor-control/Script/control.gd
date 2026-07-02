@@ -8,7 +8,7 @@ const LOADING_CURSOR = preload("res://Scene/loading_cursor.tscn")
 
 # 子节点名称 -> 对应独立场景的映射表
 const SCENE_MAP = {
-	"判断程序": preload("res://Scene/judge_program.tscn"),
+	"判断程序": preload("res://Scene/judgment_page.tscn"),
 	"信息库": preload("res://Scene/info_library.tscn"),
 	"邮箱": preload("res://Scene/operation_manual.tscn"),
 	"禁止打开": preload("res://Scene/forbidden_access.tscn"),

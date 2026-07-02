@@ -1,6 +1,5 @@
 extends Control
 
-signal closed
 signal minimized
 
 # 搜索关键词 → 文本内容映射表（可自由增删）
@@ -166,5 +165,4 @@ func _on_minimized():
 
 
 func _on_close():
-	closed.emit()
 	queue_free()

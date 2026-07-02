@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7jssxls7qjpn"
-path="res://.godot/imported/桌面图标 邮箱.png-1e7bd0642ca3e1a6d7516c9f2033b35d.ctex"
+path="res://.godot/imported/桌面图标 邮箱.png-8c97ddd3d3f17a207a3b1a8ebf2dd272.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://2D/桌面图标 邮箱.png"
-dest_files=["res://.godot/imported/桌面图标 邮箱.png-1e7bd0642ca3e1a6d7516c9f2033b35d.ctex"]
+source_file="res://2D/Desk_Icon/桌面图标 邮箱.png"
+dest_files=["res://.godot/imported/桌面图标 邮箱.png-8c97ddd3d3f17a207a3b1a8ebf2dd272.ctex"]
 
 [params]
 

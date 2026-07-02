@@ -9,11 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://dq7ixtwviuwoh" path="res://2D/283AF8FCA3B9C4B0634A38232DD3CA74.png" id="5_0ywqd"]
 [ext_resource type="FontFile" uid="uid://clhakv5m88yni" path="res://Font/NanoDyongSong.ttf" id="5_8ku2i"]
 [ext_resource type="Texture2D" uid="uid://cph48m1fxxu7x" path="res://2D/喇叭.png" id="6_kag2x"]
-[ext_resource type="Texture2D" uid="uid://b4nliexd2dor5" path="res://2D/桌面图标 判断程序.png" id="7_0ywqd"]
+[ext_resource type="Texture2D" uid="uid://b4nliexd2dor5" path="res://2D/Desk_Icon/桌面图标 判断程序.png" id="7_0ywqd"]
 [ext_resource type="Texture2D" uid="uid://0i1x0t7l6q60" path="res://2D/246注销、关机.png" id="8_8ku2i"]
-[ext_resource type="Texture2D" uid="uid://caaqk4h5ni5pl" path="res://2D/桌面图标 资料库 10X10.png" id="8_efncq"]
-[ext_resource type="Texture2D" uid="uid://b7jssxls7qjpn" path="res://2D/桌面图标 邮箱.png" id="9_vwb26"]
-[ext_resource type="Texture2D" uid="uid://dk4qtallwh4sq" path="res://2D/桌面图标 禁止.png" id="10_immvg"]
+[ext_resource type="Texture2D" uid="uid://caaqk4h5ni5pl" path="res://2D/Desk_Icon/桌面图标 资料库 10X10.png" id="8_efncq"]
+[ext_resource type="Texture2D" uid="uid://b7jssxls7qjpn" path="res://2D/Desk_Icon/桌面图标 邮箱.png" id="9_vwb26"]
+[ext_resource type="Texture2D" uid="uid://dk4qtallwh4sq" path="res://2D/Desk_Icon/桌面图标 禁止.png" id="10_immvg"]
 [ext_resource type="Material" uid="uid://bvi7j1kuh1331" path="res://Shader/Televison.tres" id="15_efncq"]
 
 [sub_resource type="Theme" id="Theme_qtu10"]
@@ -29,6 +29,9 @@ bg_color = Color(0.8125393, 0.7913107, 0.75308865, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgy70"]
 bg_color = Color(0.80784315, 0.7921569, 0.7607843, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8aw1e"]
+bg_color = Color(0.4305317, 0.61193097, 0.74674916, 0.29411766)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee4bf"]
 bg_color = Color(0.69135666, 0.69135696, 0.6913565, 1)
 shadow_size = 5
@@ -38,9 +41,6 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.cte
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dd1r"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8aw1e"]
-bg_color = Color(0.4305317, 0.61193097, 0.74674916, 0.29411766)
 
 [node name="Control" type="Control" unique_id=1050307790]
 layout_mode = 3
@@ -378,6 +378,14 @@ grow_vertical = 2
 texture = ExtResource("2_kag2x")
 expand_mode = 1
 
+[node name="Single_Click_Rect" type="Panel" parent="." unique_id=373707206]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 32.0
+offset_right = 180.0
+offset_bottom = 202.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8aw1e")
+
 [node name="Bottom_navigation" type="TextureRect" parent="." unique_id=492753379]
 self_modulate = Color(0.5079715, 0.5079715, 0.5079715, 1)
 layout_mode = 1
@@ -499,11 +507,3 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 1
-
-[node name="Single_Click_Rect" type="Panel" parent="." unique_id=373707206]
-layout_mode = 1
-offset_left = 20.0
-offset_top = 32.0
-offset_right = 180.0
-offset_bottom = 202.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_8aw1e")

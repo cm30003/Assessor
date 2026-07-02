@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4nliexd2dor5"
-path="res://.godot/imported/桌面图标 判断程序.png-acfda076209888583c68d19968ab5c08.ctex"
+uid="uid://sciylrb223ae"
+path="res://.godot/imported/Net.png-b2202f09e210c5aca53e5f40a2d2d698.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://2D/桌面图标 判断程序.png"
-dest_files=["res://.godot/imported/桌面图标 判断程序.png-acfda076209888583c68d19968ab5c08.ctex"]
+source_file="res://2D/Net.png"
+dest_files=["res://.godot/imported/Net.png-b2202f09e210c5aca53e5f40a2d2d698.ctex"]
 
 [params]
 

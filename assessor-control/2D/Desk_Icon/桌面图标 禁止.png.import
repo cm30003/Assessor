@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://caaqk4h5ni5pl"
-path="res://.godot/imported/桌面图标 资料库 10X10.png-7e7e37cd13688e8527c3770b44d4e558.ctex"
+uid="uid://dk4qtallwh4sq"
+path="res://.godot/imported/桌面图标 禁止.png-e5641034d47dcfde969319976a25991b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://2D/桌面图标 资料库 10X10.png"
-dest_files=["res://.godot/imported/桌面图标 资料库 10X10.png-7e7e37cd13688e8527c3770b44d4e558.ctex"]
+source_file="res://2D/Desk_Icon/桌面图标 禁止.png"
+dest_files=["res://.godot/imported/桌面图标 禁止.png-e5641034d47dcfde969319976a25991b.ctex"]
 
 [params]
 

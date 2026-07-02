@@ -13,7 +13,8 @@ bg_color = Color(1, 1, 1, 1)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_abcd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avm1u"]
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(0.6706895, 0.6706895, 0.6706895, 1)
+shadow_size = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rw210"]
 bg_color = Color(1, 1, 1, 1)
