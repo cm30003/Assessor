@@ -1,8 +1,0 @@
-res://Scene/control.tscn
-res://Characters/伊利斯.dch
-res://Scene/judge_program.tscn
-res://Script/judgment_page_simple.gd
-res://Scene/operation_manual.tscn
-res://Script/operation_page_simple.gd
-res://Scene/judgment_page.tscn
-res://Scene/operation_page.tscn
