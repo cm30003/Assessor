@@ -1,8 +1,8 @@
-TextureRect
-HBoxContainer
 Label
-RichTextLabel
+TextureRect
 Panel
+HBoxContainer
+RichTextLabel
 ColorRect
 Button
 TextureButton

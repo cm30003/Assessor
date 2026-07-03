@@ -18,6 +18,9 @@
 
 [sub_resource type="Theme" id="Theme_qtu10"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8aw1e"]
+bg_color = Color(0.4305317, 0.61193097, 0.74674916, 0.29411766)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8jkq2"]
 bg_color = Color(0.38928655, 0.38928664, 0.38928658, 0.8784314)
 corner_radius_top_left = 10
@@ -28,9 +31,6 @@ bg_color = Color(0.8125393, 0.7913107, 0.75308865, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgy70"]
 bg_color = Color(0.80784315, 0.7921569, 0.7607843, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8aw1e"]
-bg_color = Color(0.4305317, 0.61193097, 0.74674916, 0.29411766)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee4bf"]
 bg_color = Color(0.69135666, 0.69135696, 0.6913565, 1)
@@ -215,8 +215,15 @@ text = "禁止打开"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Single_Click_Rect" type="Panel" parent="." unique_id=373707206]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 32.0
+offset_right = 180.0
+offset_bottom = 202.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8aw1e")
+
 [node name="AudioPanel" type="Control" parent="." unique_id=568220988]
-z_index = 1
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -327,7 +334,6 @@ text = "音量合成器"
 vertical_alignment = 1
 
 [node name="StartPanel" type="Control" parent="." unique_id=641972087]
-z_index = 1
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -377,14 +383,6 @@ offset_right = 30.0
 grow_vertical = 2
 texture = ExtResource("2_kag2x")
 expand_mode = 1
-
-[node name="Single_Click_Rect" type="Panel" parent="." unique_id=373707206]
-layout_mode = 1
-offset_left = 20.0
-offset_top = 32.0
-offset_right = 180.0
-offset_bottom = 202.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_8aw1e")
 
 [node name="Bottom_navigation" type="TextureRect" parent="." unique_id=492753379]
 self_modulate = Color(0.5079715, 0.5079715, 0.5079715, 1)

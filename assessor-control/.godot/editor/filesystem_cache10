@@ -1,9 +1,9 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1783005622
+::res://::1783068280
 Computer_BackImage_Center_Text.tres::Theme::8688070638296649845::1782995188::0::1::::<><><>0<>0<><>::uid://w3hd8chsmwal::::res://Font/思源宋体/SOURCEHANSERIFCN-BOLD-2.OTF<>uid://jlh5ibeyb0rw::::res://Font/思源宋体/SOURCEHANSERIFCN-MEDIUM-6.OTF
-export_presets.cfg::TextFile::-1::1782995190::0::1::::<><><>0<>0<><>::
+export_presets.cfg::TextFile::-1::1783007328::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1547665182542700496::1782995190::1782995375::1::::<><><>0<>0<>3399fab14510100f4ab9aeb9f6e7a6f3<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-::res://2D/::1783003945
+::res://2D/::1783068225
 2CFD04FC0148719FF077E6DD11610B01.png::CompressedTexture2D::3647007494599520064::1782995188::1782995375::1::::<><><>0<>0<>2eadddcbebf88093f2c2449915db3640<>res://.godot/imported/2CFD04FC0148719FF077E6DD11610B01.png-ab2e7152559745048df7f9f392347b1a.ctex::
 246注销、关机.png::CompressedTexture2D::1772857171959937247::1782995188::1782995375::1::::<><><>0<>0<>8f0f3d35f52b6d023455285f8b0d46d7<>res://.godot/imported/246注销、关机.png-d69bd2fa4070feb13fb34450044d60d0.ctex::
 283AF8FCA3B9C4B0634A38232DD3CA74.png::CompressedTexture2D::8348871479514674939::1782995188::1782995375::1::::<><><>0<>0<>cc41cd6c676713c45764ada9bf466187<>res://.godot/imported/283AF8FCA3B9C4B0634A38232DD3CA74.png-0b90741b73898cf31f52daf6db44921a.ctex::
@@ -17,6 +17,7 @@ x（White）.png::CompressedTexture2D::7685281446043413825::1782996767::17829967
 最小化.svg::CompressedTexture2D::7372245851556025445::1782995188::1782995375::1::::<><><>0<>0<>ab9148c0058ddc0928ed349f93ae7657<>res://.godot/imported/最小化.svg-ee960d12c55bdb66a85641a6972bb8cf.ctex::
 未标题-1.png::CompressedTexture2D::9035418334088916852::1782995188::1782995375::1::::<><><>0<>0<>0679834f945a13155dbfb0443c85a25c<>res://.godot/imported/未标题-1.png-9ea0654b134d063a5137581e5e9b8bb3.ctex::
 纯白背景.png::CompressedTexture2D::5459743417389788239::1782995188::1782995375::1::::<><><>0<>0<>f61b3913838cd071dc772dacfb557641<>res://.godot/imported/纯白背景.png-c505026e3b7637f04ddbc5c425857a28.ctex::
+邮箱背景.png::CompressedTexture2D::1512838602116727375::1783046027::1783046028::1::::<><><>0<>0<>846c25d4374593a364175213c4d7496d<>res://.godot/imported/邮箱背景.png-2898a1ef598a07d65bee7479010e0cd7.ctex::
 ::res://2D/backgrounds/::1782995376
 11.png::CompressedTexture2D::5481453345435743201::1782995188::1782995375::1::::<><><>0<>0<>ddff3917ba8cc58ab0b16a2fc19be724<>res://.godot/imported/11.png-4ca979ad077673f7f2ad7e13128bb6c7.ctex::
 a2.png::CompressedTexture2D::1688071435681066853::1782995188::1782995375::1::::<><><>0<>0<>6ab90ee542a1c95a567be5b3063975d1<>res://.godot/imported/a2.png-522cea3d582bffb1e482ebaf0f28a535.ctex::
@@ -59,6 +60,8 @@ MAnager3-3.png::CompressedTexture2D::7178142366663518722::1782995188::1782995377
 桌面图标 邮箱.png::CompressedTexture2D::4652169355947901871::1782995188::1782995637::1::::<><><>0<>0<>d6892a0c2ab655f5b8ad28614d111be8<>res://.godot/imported/桌面图标 邮箱.png-8c97ddd3d3f17a207a3b1a8ebf2dd272.ctex::
 ::res://2D/Info_lib_Image/::1782995375
 Good_Cat.png::CompressedTexture2D::4170661801675785718::1782995188::1782995375::1::::<><><>0<>0<>e2ad92f8fe591dc3cb86b39e6993bc3c<>res://.godot/imported/Good_Cat.png-b4d122b17b26c1c4f9ce1f2dca19719f.ctex::
+::res://2D/operation/::1783068280
+Old_Wu.png::CompressedTexture2D::7806602021950816934::1783068267::1783068281::1::::<><><>0<>0<>a86f70e1bae5f24043a888b2360d25c3<>res://.godot/imported/Old_Wu.png-ddf3efda1f47c094aff99de8acfd623c.ctex::
 ::res://addons/::1782995189
 ::res://addons/dialogic/::1782995189
 export_plugin.gd::GDScript::7207191105660148901::1782995189::0::1::::<>EditorExportPlugin<><>0<>0<><>::
@@ -629,12 +632,12 @@ event_text.gd::GDScript::7199229198122971661::1782995189::0::1::::DialogicTextEv
 icon.svg::CompressedTexture2D::9151163472776694991::1782995189::1782995375::1::::<><><>0<>0<>0fe1b3b3cf3733ead1d66ddc5726114c<>res://.godot/imported/icon.svg-e2501ddcdef01c7f2c3538940f5abfc1.ctex::
 index.gd::GDScript::3735692247776249690::1782995189::0::1::::<>DialogicIndexer<><>0<>1<><>::
 manual_advance.gd::GDScript::7278833021501408885::1782995189::0::1::::DialogicManualAdvance<>RefCounted<><>0<>0<><>::
-node_dialog_text.gd::GDScript::8367256849905527338::1782995189::0::1::::DialogicNode_DialogText<>RichTextLabel<>res://addons/dialogic/Modules/Text/node_dialog_text_icon.svg<>0<>1<><>::
+node_dialog_text.gd::GDScript::8367256849905527338::1782995189::0::1::::DialogicNode_DialogText<>RichTextLabel<><>0<>1<><>::
 node_dialog_text_icon.svg::CompressedTexture2D::4044689466443943908::1782995189::1782995375::1::::<><><>0<>0<>0854d1eb256c2d7e9186a18e71c67bd8<>res://.godot/imported/node_dialog_text_icon.svg-3cf845e99d76137d8156865c09f39e3e.ctex::
 node_input.gd::GDScript::6135746528022206122::1782995189::0::1::::DialogicNode_Input<>Control<><>0<>0<><>::
-node_name_label.gd::GDScript::2409060177523604634::1782995189::0::1::::DialogicNode_NameLabel<>Label<>res://addons/dialogic/Modules/Text/node_name_label_icon.svg<>0<>0<><>::
+node_name_label.gd::GDScript::2409060177523604634::1782995189::0::1::::DialogicNode_NameLabel<>Label<><>0<>0<><>::
 node_name_label_icon.svg::CompressedTexture2D::753910208124862534::1782995189::1782995375::1::::<><><>0<>0<>a4c8bf4be7c45d309f0f460f60daff16<>res://.godot/imported/node_name_label_icon.svg-d482939b74b41ec2da6edc97e41c8bf8.ctex::
-node_next_indicator.gd::GDScript::8643102605516753138::1782995189::0::1::::DialogicNode_NextIndicator<>Control<>res://addons/dialogic/Modules/Text/node_next_indicator_icon.svg<>0<>0<><>::
+node_next_indicator.gd::GDScript::8643102605516753138::1782995189::0::1::::DialogicNode_NextIndicator<>Control<><>0<>0<><>::
 node_next_indicator_icon.svg::CompressedTexture2D::302873534409359568::1782995189::1782995375::1::::<><><>0<>0<>b19c8f494620393de69e28f29117e8d0<>res://.godot/imported/node_next_indicator_icon.svg-06167a3b3e290941c1c34386ebd60af8.ctex::
 node_type_sound.gd::GDScript::8257091630640999901::1782995189::0::1::::DialogicNode_TypeSounds<>AudioStreamPlayer<><>0<>1<><>::
 settings_text.gd::GDScript::5031029662621467051::1782995189::0::1::::<>DialogicSettingsPage<><>0<>1<><>::
@@ -677,7 +680,7 @@ event_wait_input.gd::GDScript::2473881298755643258::1782995189::0::1::::Dialogic
 icon.svg::CompressedTexture2D::2766149336681406939::1782995189::1782995375::1::::<><><>0<>0<>35002bf1f4e75410313770867b7720c7<>res://.godot/imported/icon.svg-cb8e50b081a310c64183b12c6d12fcf2.ctex::
 index.gd::GDScript::971839668851566764::1782995189::0::1::::<>DialogicIndexer<><>0<>1<><>::
 ::res://addons/dialogic/Resources/::1782995189
-character.gd::GDScript::8170509915016804394::1782995189::0::1::::DialogicCharacter<>Resource<>uid://bbea0efx0ybu7<>0<>1<><>::
+character.gd::GDScript::8170509915016804394::1782995189::0::1::::DialogicCharacter<>Resource<><>0<>1<><>::
 CharacterResourceLoader.gd::GDScript::3230683283296700613::1782995189::0::1::::DialogicCharacterFormatLoader<>ResourceFormatLoader<><>0<>1<><>::
 CharacterResourceSaver.gd::GDScript::11330996335859447::1782995189::0::1::::DialogicCharacterFormatSaver<>ResourceFormatSaver<><>0<>1<><>::
 dialogic_identifiable_resource.gd::GDScript::7504157656011423462::1782995189::0::1::::<>Resource<><>0<>1<><>::
@@ -686,7 +689,7 @@ dialogic_layout_layer.gd::GDScript::7097085608305494937::1782995189::0::1::::Dia
 dialogic_style.gd::GDScript::8686860375682204498::1782995189::0::1::::DialogicStyle<>Resource<><>0<>1<><>::
 dialogic_style_layer.gd::GDScript::3944887282532454131::1782995189::0::1::::DialogicStyleLayer<>Resource<><>0<>1<><>::
 event.gd::GDScript::8763588563558386910::1782995189::0::1::::DialogicEvent<>Resource<><>0<>1<><>::
-timeline.gd::GDScript::5667425671830628919::1782995189::0::1::::DialogicTimeline<>Resource<>uid://j7ym07anlusi<>0<>1<><>::
+timeline.gd::GDScript::5667425671830628919::1782995189::0::1::::DialogicTimeline<>Resource<><>0<>1<><>::
 TimelineResourceLoader.gd::GDScript::1953327801557244659::1782995189::0::1::::DialogicTimelineFormatLoader<>ResourceFormatLoader<><>0<>1<><>::
 TimelineResourceSaver.gd::GDScript::6005903703142383367::1782995189::0::1::::DialogicTimelineFormatSaver<>ResourceFormatSaver<><>0<>1<><>::
 ::res://Audio/::1782995188
@@ -705,23 +708,22 @@ NanoDyongSong.ttf::FontFile::5559388299547160634::1782995188::1782995374::1::::<
 ::res://Font/思源宋体/::1782995374
 SOURCEHANSERIFCN-BOLD-2.OTF::FontFile::1602389250184228803::1782995188::1782995374::1::::<><><>0<>0<>5ec5f6d5f17a1da940a28a249b2a60b2<>res://.godot/imported/SOURCEHANSERIFCN-BOLD-2.OTF-ee489829c57cd9faaaff5281be9f8ac5.fontdata::
 SOURCEHANSERIFCN-MEDIUM-6.OTF::FontFile::654886762748949252::1782995189::1782995374::1::::<><><>0<>0<>366252f9faa35f1d4bc414dd9c247292<>res://.godot/imported/SOURCEHANSERIFCN-MEDIUM-6.OTF-32cfa16c05e68c4314bdea7b8acb4103.fontdata::
-::res://Scene/::1783005550
-control.tscn::PackedScene::2185058960379818064::1782996045::0::1::::<><><>0<>0<><>::uid://cd84isryyf5vo::::res://Script/control.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://ckm2agw1qo2mc::::res://Audio/BGM/Painting Room.mp3<>uid://dv1tivx7sl6b6::::res://Computer_BackImage_Center_Text.tres<>uid://gs3g3q352j0f::::res://Audio/SFX/XP电脑_双击.wav<>uid://wbx24ji4gaps::::res://icon.svg<>uid://dq7ixtwviuwoh::::res://2D/283AF8FCA3B9C4B0634A38232DD3CA74.png<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://cph48m1fxxu7x::::res://2D/喇叭.png<>uid://b4nliexd2dor5::::res://2D/Desk_Icon/桌面图标 判断程序.png<>uid://0i1x0t7l6q60::::res://2D/246注销、关机.png<>uid://caaqk4h5ni5pl::::res://2D/Desk_Icon/桌面图标 资料库 10X10.png<>uid://b7jssxls7qjpn::::res://2D/Desk_Icon/桌面图标 邮箱.png<>uid://dk4qtallwh4sq::::res://2D/Desk_Icon/桌面图标 禁止.png<>uid://bvi7j1kuh1331::::res://Shader/Televison.tres
+::res://Scene/::1783068004
+control.tscn::PackedScene::2185058960379818064::1783068004::0::1::::<><><>0<>0<><>::uid://cd84isryyf5vo::::res://Script/control.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://ckm2agw1qo2mc::::res://Audio/BGM/Painting Room.mp3<>uid://dv1tivx7sl6b6::::res://Computer_BackImage_Center_Text.tres<>uid://gs3g3q352j0f::::res://Audio/SFX/XP电脑_双击.wav<>uid://wbx24ji4gaps::::res://icon.svg<>uid://dq7ixtwviuwoh::::res://2D/283AF8FCA3B9C4B0634A38232DD3CA74.png<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://cph48m1fxxu7x::::res://2D/喇叭.png<>uid://b4nliexd2dor5::::res://2D/Desk_Icon/桌面图标 判断程序.png<>uid://0i1x0t7l6q60::::res://2D/246注销、关机.png<>uid://caaqk4h5ni5pl::::res://2D/Desk_Icon/桌面图标 资料库 10X10.png<>uid://b7jssxls7qjpn::::res://2D/Desk_Icon/桌面图标 邮箱.png<>uid://dk4qtallwh4sq::::res://2D/Desk_Icon/桌面图标 禁止.png<>uid://bvi7j1kuh1331::::res://Shader/Televison.tres
+fade_in.tscn::PackedScene::3469034165210356286::1783067850::0::1::::<><><>0<>0<><>::res://Script/fade_in.gd
 forbidden_access.tscn::PackedScene::571024595730927094::1782996778::0::1::::<><><>0<>0<><>::uid://d8e4yag31egu::::res://Script/forbidden_access.gd<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://dhq2py0l4plbl::::res://2D/x（White）.png
-info_library.tscn::PackedScene::17314024593205810::1782999085::0::1::::<><><>0<>0<><>::uid://bvaveohk8lvo2::::res://Script/info_library.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://cp4lxa3lpqogn::::res://2D/搜索.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg
-judgment_page.tscn::PackedScene::7287462588285337558::1783005550::0::1::::<><><>0<>0<><>::uid://cy0oup7wpjh7v::::res://Script/judgment_page_simple.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf
+info_library.tscn::PackedScene::17314024593205810::1783006769::0::1::::<><><>0<>0<><>::uid://bvaveohk8lvo2::::res://Script/info_library.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://cp4lxa3lpqogn::::res://2D/搜索.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg
+judgment_page.tscn::PackedScene::7287462588285337558::1783007159::0::1::::<><><>0<>0<><>::uid://cy0oup7wpjh7v::::res://Script/judgment_page_simple.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf
 loading_cursor.tscn::PackedScene::8786724387367217341::1782995189::0::1::::<><><>0<>0<><>::uid://drymipm2erhml::::res://Script/loading_cursor.gd<>uid://cht23gjjdulr8::::res://2D/加载中.png
-operation_manual.tscn::PackedScene::759044727427::1782995189::0::1::::<><><>0<>0<><>::uid://c7f7ra1ebwpu7::::res://Script/operation_manual.gd<>uid://cu0mxar33m8ul::::res://Scene/operation_page.tscn
-operation_page.tscn::PackedScene::6228997388743149207::1782995189::0::1::::<><><>0<>0<><>::uid://5dnu3v6ljvqu::::res://Script/operation_page_simple.gd
-popup_panel.tscn::PackedScene::4277905755266759445::1782995189::0::1::::<><><>0<>0<><>::
-::res://Script/::1783004018
-control.gd::GDScript::5053308416130470328::1782998705::0::1::::<>Control<><>0<>0<><>::
+operation_page.tscn::PackedScene::6228997388743149207::1783062035::0::1::::<><><>0<>0<><>::uid://5dnu3v6ljvqu::::res://Script/operation_page_simple.gd<>uid://vs3h30lmlded::::res://2D/邮箱背景.png<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://br7vxe1mn34me::::res://2D/2CFD04FC0148719FF077E6DD11610B01.png
+::res://Script/::1783067850
+control.gd::GDScript::5053308416130470328::1783067835::0::1::::<>Control<><>0<>0<><>::
+fade_in.gd::GDScript::3847076414334020903::1783067891::0::1::::<>Control<><>0<>0<><>::
 forbidden_access.gd::GDScript::278986913663837760::1782994815::0::1::::<>Control<><>0<>0<><>::
-info_library.gd::GDScript::3861669346754939827::1782995189::0::1::::<>Control<><>0<>0<><>::
-judgment_page_simple.gd::GDScript::6509869650631282921::1783004018::0::1::::<>Control<><>0<>0<><>::
+info_library.gd::GDScript::3861669346754939827::1783066898::0::1::::<>Control<><>0<>0<><>::
+judgment_page_simple.gd::GDScript::6509869650631282921::1783066898::0::1::::<>Control<><>0<>0<><>::
 loading_cursor.gd::GDScript::8402761156908408679::1782995189::0::1::::<>Control<><>0<>0<><>::
-operation_manual.gd::GDScript::7031179595187322948::1782995189::0::1::::<>Control<><>0<>0<><>::
-operation_page_simple.gd::GDScript::2112684983705485984::1782995189::0::1::::<>Control<><>0<>0<><>::
+operation_page_simple.gd::GDScript::2112684983705485984::1783066898::0::1::::<>Control<><>0<>0<><>::
 ::res://Script/Manager/::1782995189
 AudioManager.gd::GDScript::3614277980095686865::1782995189::0::1::::<>Node<><>0<>0<><>::
 Event_Bus.gd::GDScript::115248022253034878::1782995189::0::1::::<>Node<><>0<>0<><>::

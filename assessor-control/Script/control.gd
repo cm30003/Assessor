@@ -5,12 +5,14 @@ extends Control
 @export var sfx_MouseClick:AudioStream
 # 加载中光标场景（旋转动画图标）
 const LOADING_CURSOR = preload("res://Scene/loading_cursor.tscn")
+# 抽帧渐入黑幕动画
+const FADE_IN = preload("res://Scene/fade_in.tscn")
 
 # 子节点名称 -> 对应独立场景的映射表
 const SCENE_MAP = {
 	"判断程序": preload("res://Scene/judgment_page.tscn"),
 	"信息库": preload("res://Scene/info_library.tscn"),
-	"邮箱": preload("res://Scene/operation_manual.tscn"),
+	"邮箱": preload("res://Scene/operation_page.tscn"),
 	"禁止打开": preload("res://Scene/forbidden_access.tscn"),
 }
 
@@ -101,6 +103,11 @@ func _ready():
 	_bgm_slider.value = db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("BGM")))
 	_sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")))
 
+	# 启动抽帧黑幕渐入动画（置于 ColorRect 下方）
+	var fade = FADE_IN.instantiate()
+	add_child(fade)
+	move_child(fade, $ColorRect.get_index())
+
 # 更新底部导航栏右侧的日期时间显示（上段时间，下段日期）
 func _update_date_time():
 	var now := Time.get_datetime_dict_from_system()
@@ -179,6 +186,7 @@ func _start_loading(item_name: String):
 	# 显示旋转加载图标，隐藏系统鼠标
 	var loading = LOADING_CURSOR.instantiate()
 	add_child(loading)
+	move_child(loading, $ColorRect.get_index())
 
 	# 模拟老电脑加载延迟（1.5 秒）
 	await get_tree().create_timer(1.5).timeout
@@ -207,7 +215,7 @@ func _open_item_scene(item_name: String):
 		instance.minimized.connect(_on_page_minimized.bind(item_name))
 	add_child(instance)
 	# 将新页面移至底部导航栏下方，确保底栏始终可交互
-	move_child(instance, $Bottom_navigation.get_index())
+	move_child(instance, $AudioPanel.get_index())
 
 
 ## 页面关闭时从追踪字典中移除

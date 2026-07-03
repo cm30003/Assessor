@@ -1,6 +1,7 @@
 extends Control
 
 signal minimized
+signal closed
 
 # 搜索关键词 → 文本内容映射表（可自由增删）
 @export var text_db := {
@@ -165,4 +166,5 @@ func _on_minimized():
 
 
 func _on_close():
+	closed.emit()
 	queue_free()

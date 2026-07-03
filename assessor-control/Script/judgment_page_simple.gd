@@ -1,6 +1,7 @@
 extends Control
 
 signal minimized
+signal closed
 # ============================================
 # 审查/判断页面 - Godot 4.x 完整实现
 # ============================================
@@ -241,6 +242,7 @@ func _on_minimized():
 	minimized.emit()
 
 func _Quit():
+	closed.emit()
 	queue_free()
 
 # ========== 工具函数 ==========

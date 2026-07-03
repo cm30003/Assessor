@@ -1,4 +1,7 @@
-res://Scene/judgment_page.tscn
-res://Script/judgment_page_simple.gd
-res://Scene/info_library.tscn
+res://Scene/control.tscn
+res://Script/control.gd
 res://Script/info_library.gd
+res://Script/judgment_page_simple.gd
+res://Script/operation_page_simple.gd
+res://Scene/fade_in.tscn
+res://Script/fade_in.gd
