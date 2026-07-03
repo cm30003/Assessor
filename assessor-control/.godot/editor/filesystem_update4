@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 res://Scene/control.tscn
 res://Script/control.gd
 res://Script/info_library.gd
@@ -5,3 +6,19 @@ res://Script/judgment_page_simple.gd
 res://Script/operation_page_simple.gd
 res://Scene/fade_in.tscn
 res://Script/fade_in.gd
+=======
+res://Characters/伊利斯.dch
+res://Timelines/chapter1_pre.dtl
+res://Scene/judge_program.tscn
+res://Characters/希梅纳.dch
+res://Characters/我.dch
+res://Characters/金.dch
+res://Scene/operation_page.tscn
+res://Characters/邮箱.dch
+res://Characters/数据库.dch
+res://Characters/判断程序.dch
+res://Characters/按钮.dch
+res://Timelines/chapter1_interect.dtl
+res://Timelines/chapter1_ended.dtl
+res://Timelines/chapter12_ended.dtl
+>>>>>>> Yancu

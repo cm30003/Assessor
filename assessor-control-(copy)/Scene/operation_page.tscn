@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://cu0mxar33m8ul"]
+
+[ext_resource type="Script" uid="uid://5dnu3v6ljvqu" path="res://Script/operation_page_simple.gd" id="1_pi2ps"]
+[ext_resource type="Texture2D" uid="uid://vs3h30lmlded" path="res://2D/邮箱背景.png" id="2_8pu3y"]
+[ext_resource type="Texture2D" uid="uid://cj10f86ptqkrv" path="res://2D/纯白背景.png" id="3_n3bfk"]
+[ext_resource type="Texture2D" uid="uid://cfxgbjhjfct0o" path="res://2D/X.png" id="4_6xpi0"]
+[ext_resource type="Texture2D" uid="uid://ddbf2u04doa4l" path="res://2D/最小化.svg" id="5_dn246"]
+[ext_resource type="FontFile" uid="uid://clhakv5m88yni" path="res://Font/NanoDyongSong.ttf" id="6_16lws"]
+[ext_resource type="Texture2D" uid="uid://br7vxe1mn34me" path="res://2D/2CFD04FC0148719FF077E6DD11610B01.png" id="7_hdhnk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ry7ft"]
+bg_color = Color(0.6706895, 0.6706895, 0.6706895, 1)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow"]
+bg_color = Color(0.8, 0.8, 0.8, 0.5)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_content"]
+bg_color = Color(0.98, 0.97, 0.94, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.9, 0.9, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="OperationPage" type="Control" unique_id=584454437]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pi2ps")
+
+[node name="BackGroundImage" type="TextureRect" parent="." unique_id=2082613286]
+modulate = Color(0.98039216, 0.96862745, 0.9411765, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8pu3y")
+
+[node name="Top_Line" type="TextureRect" parent="BackGroundImage" unique_id=181674189]
+self_modulate = Color(0, 0.23137255, 1, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 59.0
+grow_horizontal = 2
+texture = ExtResource("3_n3bfk")
+expand_mode = 1
+
+[node name="Quit_Button" type="Button" parent="BackGroundImage/Top_Line" unique_id=1637269439]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -24.0
+offset_right = -22.0
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ry7ft")
+icon = ExtResource("4_6xpi0")
+icon_alignment = 1
+expand_icon = true
+
+[node name="minimization_Button" type="Button" parent="BackGroundImage/Top_Line" unique_id=2073473394]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -24.0
+offset_right = -92.0
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ry7ft")
+icon = ExtResource("5_dn246")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="BackGroundImage/Top_Line" unique_id=975481984]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -20.5
+offset_right = 128.0
+offset_bottom = 24.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_16lws")
+theme_override_font_sizes/font_size = 32
+text = "邮箱"
+vertical_alignment = 1
+
+[node name="ItemList" type="VBoxContainer" parent="." unique_id=920460954]
+propagate_maximum_size = false
+layout_mode = 0
+offset_top = 59.0
+offset_right = 425.66843
+offset_bottom = 569.5
+scale = Vector2(0.935, 2)
+theme_override_constants/separation = 0
+
+[node name="Email1" type="Button" parent="ItemList" unique_id=264112688]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.10374334, 0.10374365, 0.10374341, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
+text = "恭喜你，新同事！"
+
+[node name="Email2" type="Button" parent="ItemList" unique_id=1651672608]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
+text = "数据问题修复中。"
+
+[node name="Email3" type="Button" parent="ItemList" unique_id=1039783539]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
+text = "今日真理分享"
+
+[node name="Email4" type="Button" parent="ItemList" unique_id=462382124]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
+text = "全新地区数据库已上线"
+
+[node name="Email5" type="Button" parent="ItemList" unique_id=1835783578]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
+text = "  ◀  "
+
+[node name="Email6" type="Button" parent="ItemList" unique_id=806943931]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
+text = "  ▶  "
+
+[node name="ContentContainer" type="PanelContainer" parent="." unique_id=1827374420]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 230.0
+offset_right = 1918.0
+offset_bottom = 1078.0
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_content")
+
+[node name="MarginContainer" type="MarginContainer" parent="ContentContainer" unique_id=2061338227]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ContentContainer/MarginContainer" unique_id=687578047]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_hdhnk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ContentContainer/MarginContainer" unique_id=1830929199]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ContentText" type="Label" parent="ContentContainer/MarginContainer/VBoxContainer" unique_id=1291509305]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 28
+text = "文本文本文本"
+
+[node name="ContentImage" type="TextureRect" parent="ContentContainer/MarginContainer/VBoxContainer" unique_id=2135504798]
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="." unique_id=1012578185]
+layout_mode = 1
+offset_left = 464.0
+offset_top = 59.0
+offset_right = 1920.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "邮件标题"
+vertical_alignment = 1

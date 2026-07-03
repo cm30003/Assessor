@@ -1,0 +1,265 @@
+[gd_scene format=3 uid="uid://db3dpdnuew0fy"]
+
+[ext_resource type="Script" uid="uid://cy0oup7wpjh7v" path="res://Script/judgment_page_simple.gd" id="1_scdwa"]
+[ext_resource type="Texture2D" uid="uid://cj10f86ptqkrv" path="res://2D/纯白背景.png" id="2_xi04e"]
+[ext_resource type="Texture2D" uid="uid://cfxgbjhjfct0o" path="res://2D/X.png" id="3_k5xl7"]
+[ext_resource type="Texture2D" uid="uid://ddbf2u04doa4l" path="res://2D/最小化.svg" id="4_uffxp"]
+[ext_resource type="FontFile" uid="uid://clhakv5m88yni" path="res://Font/NanoDyongSong.ttf" id="5_ryo4g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dd1r"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_content"]
+bg_color = Color(0.98, 0.97, 0.94, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.9, 0.9, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="FontFile" id="FontFile_xi04e"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/32/0/ascent = 0.0
+cache/0/32/0/descent = 0.0
+cache/0/32/0/underline_position = 0.0
+cache/0/32/0/underline_thickness = 0.0
+cache/0/32/0/scale = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_submit"]
+bg_color = Color(0.2, 0.6, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_safe"]
+bg_color = Color(0.545, 0.765, 0.29, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unsafe"]
+bg_color = Color(0.957, 0.263, 0.212, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow"]
+bg_color = Color(0.8, 0.8, 0.8, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sx4j3"]
+bg_color = Color(0.6706895, 0.6706895, 0.6706895, 1)
+shadow_size = 5
+
+[node name="JudgmentPage" type="Control" unique_id=584454437]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scdwa")
+
+[node name="Panel" type="Panel" parent="." unique_id=1347125]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2dd1r")
+
+[node name="ProgressBarContainer" type="HBoxContainer" parent="Panel" unique_id=1287335146]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 30.0
+offset_top = 75.0
+offset_right = -37.0
+offset_bottom = 136.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CurrentLabel" type="Label" parent="Panel" unique_id=2068390813]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -927.0
+offset_top = 159.0
+offset_right = 933.0
+offset_bottom = 196.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+text = "此为第一条信息"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContentContainer" type="PanelContainer" parent="Panel" unique_id=1827374420]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 196.0
+offset_right = 1884.0
+offset_bottom = 858.0
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_content")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentContainer" unique_id=2061338227]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentContainer/MarginContainer" unique_id=1830929199]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ContentText" type="Label" parent="Panel/ContentContainer/MarginContainer/VBoxContainer" unique_id=1291509305]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="ContentImage" type="TextureRect" parent="Panel/ContentContainer/MarginContainer/VBoxContainer" unique_id=2135504798]
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Local_index" type="Label" parent="Panel/ContentContainer/MarginContainer/VBoxContainer" unique_id=822866759]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontFile_xi04e")
+theme_override_font_sizes/font_size = 32
+text = "123456"
+
+[node name="ButtonContainer" type="HBoxContainer" parent="Panel" unique_id=1826772216]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 886.0
+offset_right = 1876.0
+offset_bottom = 986.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="SubmitButton" type="Button" parent="Panel/ButtonContainer" unique_id=244657284]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_submit")
+text = "提交"
+
+[node name="SafeButton" type="Button" parent="Panel/ButtonContainer" unique_id=1429562879]
+custom_minimum_size = Vector2(180, 55)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_safe")
+text = "安全"
+
+[node name="UnsafeButton" type="Button" parent="Panel/ButtonContainer" unique_id=1623755838]
+custom_minimum_size = Vector2(180, 55)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_unsafe")
+text = "异常"
+
+[node name="LeftArrow" type="Button" parent="Panel/ButtonContainer" unique_id=264112688]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
+text = "  ◀  "
+
+[node name="RightArrow" type="Button" parent="Panel/ButtonContainer" unique_id=806943931]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
+text = "  ▶  "
+
+[node name="Top_Line" type="TextureRect" parent="Panel" unique_id=989831250]
+self_modulate = Color(0, 0.23137255, 1, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 59.0
+grow_horizontal = 2
+texture = ExtResource("2_xi04e")
+expand_mode = 1
+
+[node name="Quit_Button" type="Button" parent="Panel/Top_Line" unique_id=1552293562]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -24.0
+offset_right = -22.0
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sx4j3")
+icon = ExtResource("3_k5xl7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="minimization_Button" type="Button" parent="Panel/Top_Line" unique_id=641510413]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -24.0
+offset_right = -92.0
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sx4j3")
+icon = ExtResource("4_uffxp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="Panel/Top_Line" unique_id=1835888181]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -20.5
+offset_right = 128.0
+offset_bottom = 24.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_ryo4g")
+theme_override_font_sizes/font_size = 32
+text = "判断系统"
+vertical_alignment = 1

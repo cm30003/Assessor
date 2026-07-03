@@ -1,0 +1,103 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "",
+"suffix": ""
+},
+&"default_portrait": "1 1",
+&"description": "",
+&"display_name": "金",
+&"mirror": false,
+&"nicknames": [""],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"1 1": {
+"export_overrides": {
+"image": "\"res://2D/characters/金/上班族1-1.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"1 2": {
+"export_overrides": {
+"image": "\"res://2D/characters/金/上班族1-2.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"1 3": {
+"export_overrides": {
+"image": "\"res://2D/characters/金/上班族1-3.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"2 1": {
+"export_overrides": {
+"image": "\"res://2D/characters/金/上班族2-1.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"2 2": {
+"export_overrides": {
+"image": "\"res://2D/characters/金/上班族2-2.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"2 3": {
+"export_overrides": {
+"image": "\"res://2D/characters/金/上班族2-3.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"3 1": {
+"export_overrides": {
+"image": "\"res://2D/characters/金/上班族3-1.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"3 2": {
+"export_overrides": {
+"image": "\"res://2D/characters/金/上班族3-2.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"3 3": {
+"export_overrides": {
+"image": "\"res://2D/characters/金/上班族3-3.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 0.7
+}
