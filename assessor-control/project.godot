@@ -19,21 +19,64 @@ config/icon="res://icon.svg"
 
 AudioManager="*uid://brq1vouri2dcj"
 Dialogic="*uid://ds2q0uclmolvu"
+EventBus="*uid://bv3earl83b8i"
 
 [dialogic]
 
 directories/dch_directory={
 "伊利斯": "res://Characters/伊利斯.dch",
+"判断程序": "res://Characters/判断程序.dch",
 "希梅纳": "res://Characters/希梅纳.dch",
 "我": "res://Characters/我.dch",
+"按钮": "res://Characters/按钮.dch",
+"数据库": "res://Characters/数据库.dch",
+"邮箱": "res://Characters/邮箱.dch",
 "金": "res://Characters/金.dch"
 }
 directories/dtl_directory={
+"chapter12_ended": "res://Timelines/chapter12_ended.dtl",
 "chapter1_ended": "res://Timelines/chapter1_ended.dtl",
 "chapter1_finished": "res://Timelines/chapter1_finished.dtl",
+"chapter1_interect": "res://Timelines/chapter1_interect.dtl",
 "chapter1_pre": "res://Timelines/chapter1_pre.dtl"
 }
 layout/style_directory={}
+glossary/default_case_sensitive=true
+layout/style_list=[]
+layout/default_style="Default"
+variables={}
+text/letter_speed=0.01
+text/initial_text_reveal_skippable=true
+text/text_reveal_skip_delay=0.1
+text/advance_delay=0.1
+text/autoadvance_per_character_delay=0.1
+text/autoadvance_ignored_characters_enabled=true
+animations/join_default_length=0.5
+animations/join_default_wait=true
+animations/leave_default_length=0.5
+animations/leave_default_wait=true
+animations/cross_fade_default_length=0.5
+choices/autofocus_first=true
+choices/delay=0.2
+choices/reveal_delay=0
+choices/reveal_by_input=false
+save/autosave_delay=60.0
+save/encryption_on_exports_only=true
+text/autopauses={}
+audio/channel_defaults={
+"": {
+"audio_bus": "",
+"fade_length": 0.0,
+"loop": false,
+"volume": 0.0
+},
+"music": {
+"audio_bus": "",
+"fade_length": 0.0,
+"loop": true,
+"volume": 0.0
+}
+}
 
 [display]
 
