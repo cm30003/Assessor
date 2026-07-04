@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Assessor-Control"
-run/main_scene="uid://6epupytttkhs"
+config/name="Assessor-Control (Copy)"
+run/main_scene="uid://b52wgi6wnal8p"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,7 +19,8 @@ config/icon="res://icon.svg"
 
 AudioManager="*uid://brq1vouri2dcj"
 Dialogic="*uid://ds2q0uclmolvu"
-EventBus="*uid://bv3earl83b8i"
+EventBus="uid://bv3earl83b8i"
+GameManager="*uid://b6vxb6ug3ac5h"
 
 [dialogic]
 
@@ -36,9 +37,14 @@ directories/dch_directory={
 directories/dtl_directory={
 "chapter12_ended": "res://Timelines/chapter12_ended.dtl",
 "chapter1_ended": "res://Timelines/chapter1_ended.dtl",
-"chapter1_finished": "res://Timelines/chapter1_finished.dtl",
 "chapter1_interect": "res://Timelines/chapter1_interect.dtl",
-"chapter1_pre": "res://Timelines/chapter1_pre.dtl"
+"chapter1_pre": "res://Timelines/chapter1_pre.dtl",
+"chapter2_ended": "res://Timelines/chapter2_ended.dtl",
+"chapter2_interect": "res://Timelines/chapter2_interect.dtl",
+"chapter2_main": "res://Timelines/chapter2_main.dtl",
+"chapter3_ended": "res://Timelines/chapter3_ended.dtl",
+"chapter3_main": "res://Timelines/chapter3_main.dtl",
+"chapter3_true_ended": "res://Timelines/chapter3_true_ended.dtl"
 }
 layout/style_directory={}
 glossary/default_case_sensitive=true

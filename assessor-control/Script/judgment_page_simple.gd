@@ -2,6 +2,8 @@ extends Control
 
 signal minimized
 signal closed
+signal judgment_submitted(results: Dictionary, summary: Dictionary) 
+
 # ============================================
 # 审查/判断页面 - Godot 4.x 完整实现
 # ============================================
