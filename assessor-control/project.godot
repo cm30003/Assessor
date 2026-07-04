@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Assessor-Control (Copy)"
-run/main_scene="uid://b52wgi6wnal8p"
+run/main_scene="uid://6epupytttkhs"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -20,7 +20,6 @@ config/icon="res://icon.svg"
 AudioManager="*uid://brq1vouri2dcj"
 Dialogic="*uid://ds2q0uclmolvu"
 EventBus="uid://bv3earl83b8i"
-GameManager="*uid://b6vxb6ug3ac5h"
 
 [dialogic]
 
@@ -37,6 +36,7 @@ directories/dch_directory={
 directories/dtl_directory={
 "chapter12_ended": "res://Timelines/chapter12_ended.dtl",
 "chapter1_ended": "res://Timelines/chapter1_ended.dtl",
+"chapter1_finished": "res://Timelines/chapter1_finished.dtl",
 "chapter1_interect": "res://Timelines/chapter1_interect.dtl",
 "chapter1_pre": "res://Timelines/chapter1_pre.dtl",
 "chapter2_ended": "res://Timelines/chapter2_ended.dtl",

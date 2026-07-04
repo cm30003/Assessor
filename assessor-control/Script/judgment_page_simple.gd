@@ -1,9 +1,5 @@
 extends Control
 
-signal minimized
-signal closed
-signal judgment_submitted(results: Dictionary, summary: Dictionary) 
-
 # ============================================
 # 审查/判断页面 - Godot 4.x 完整实现
 # ============================================
@@ -18,13 +14,11 @@ signal judgment_submitted(results: Dictionary, summary: Dictionary)
 @onready var right_arrow: Button = $Panel/ButtonContainer/RightArrow
 @onready var content_image: TextureRect = $Panel/ContentContainer/MarginContainer/VBoxContainer/ContentImage
 @onready var content_text: Label = $Panel/ContentContainer/MarginContainer/VBoxContainer/ContentText
-@onready var Local_index: Label = $Panel/ContentContainer/MarginContainer/VBoxContainer/Local_index
 @onready var submit_btn: Button = $Panel/ButtonContainer/SubmitButton
 @onready var safe_btn: Button = $Panel/ButtonContainer/SafeButton
 @onready var unsafe_btn: Button = $Panel/ButtonContainer/UnsafeButton
-
 @onready var Quit_btn: Button = $Panel/Top_Line/Quit_Button
-@onready var minimization_Button: Button = $Panel/Top_Line/minimization_Button
+
 # ---- 状态 ----
 var current_index: int = 1
 var judgments: Dictionary = {}  # {1: "safe", 2: "unsafe", ...}
@@ -37,45 +31,21 @@ const C_RED     = Color("#f44336")   # 异常
 const C_CURRENT = Color("#689f38")   # 当前（深绿）
 
 # ---- 示例数据 ----
-var item_data: Array[Dictionary] = [
-	{
-	"text": "民科2556：所谓登月就是阴谋，地球是平的！不要在信那些别有用心之人编造的谎言了。人类需要新的科学，走向新的未来！我们必须和外星人联合，打到那些虚伪的机构和学阀！", 
-	"img": "",
-	"local_index":"区域编码：03070442"
-	},
-	{
-	"text": "蹲个弟弟。
-	有没有人来一起喝酒啊，我就在这个酒吧等你。打车到【已编辑】，我请你喝酒，先到先得。", 
-	"img": "res://2D/backgrounds/a2.png",
-	"local_index":"区域编码：04030984"
-	},
-	{
-	"text": "家人们，我家基米丢了，能帮我找找么？", 
-	"img": "res://2D/backgrounds/jimi.png",
-	"local_index":""
-	},
-	{
-	"text": "一个半罐是半罐，两个半罐是一罐；三个半罐是一罐半，四个半罐是两罐；五个半罐是两罐半，六个半罐是三满罐；七个、八个、九个半罐，请你算算是多少罐。", 
-	"img":"res://2D/backgrounds/fl.png",
-	"local_index":""
-	},
-	{
-	"text": "匿名用户257
-	这个班不想上了，加了好几个小时班，下楼地铁还晚点了，现在连打个车都打不到。
-	愿天堂没有加班", 
-	"img": "",
-	"local_index":"区域编码：99020415"
-	},
-	{
-	"text": "匿名用户6a8：
-	V我50
-	匿名用户16u：
-	不V你50
-	匿名用户775：
-	就V他50", 
-	"img": "",
-	"local_index":""
-	},
+@export var item_data: Array = [
+	{"text": "民科2556：所谓登月就是阴谋，地球是平的！不要在信那些别有用心之人编造的谎言了。人类需要新的科学，走向新的未来！我们必须和外星人联合，打到那些虚伪的机构和学阀！", "img": "","Location_index":1},
+	{"text": "蹲个弟弟。
+有没有人来一起喝酒啊，我就在这个酒吧等你。打车到【已编辑】，我请你喝酒，先到先得。", "img": "res://2D/backgrounds/a2.png"},
+	{"text": "家人们，我家基米丢了，能帮我找找么？", "img": "res://2D/backgrounds/jimi.png"},
+	{"text": "一个半罐是半罐，两个半罐是一罐；三个半罐是一罐半，四个半罐是两罐；五个半罐是两罐半，六个半罐是三满罐；七个、八个、九个半罐，请你算算是多少罐。", "img":"res://2D/backgrounds/fl.png"},
+	{"text": "匿名用户257
+这个班不想上了，加了好几个小时班，下楼地铁还晚点了，现在连打个车都打不到。
+愿天堂没有加班", "img": ""},
+	{"text": "匿名用户6a8：
+V我50
+匿名用户16u：
+不V你50
+匿名用户775：
+就V他50", "img": ""},
 ]
 
 func _ready():
@@ -113,7 +83,6 @@ func _connect_signals():
 	unsafe_btn.pressed.connect(_on_unsafe)
 	submit_btn.pressed.connect(_on_submit)
 	Quit_btn.pressed.connect(_Quit)
-	minimization_Button.pressed.connect(_on_minimized)
 
 # ========== 更新显示 ==========
 func _update_all():
@@ -130,8 +99,8 @@ func _update_bars():
 		if i + 1 == current_index:
 			# 当前对象：深绿色 + 放大
 			style.bg_color = C_CURRENT
-			_tween_scale(bar, Vector2(1, 1.3))
-			bar.z_index = 0
+			_tween_scale(bar, Vector2(1.3, 1.3))
+			bar.z_index = 10
 		elif judgments.has(i + 1):
 			# 已判断
 			style.bg_color = C_GREEN if judgments[i + 1] == "safe" else C_RED
@@ -167,11 +136,9 @@ func _update_content():
 		
 		# 确保文本横向填满容器，不超出边界
 		content_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		#图像
+		
 		var path = data.get("img", "")
 		content_image.texture = load(path) if ResourceLoader.exists(path) else null
-		#地区编码
-		Local_index.text=data.get("local_index", "")
 
 func _update_buttons():
 	left_arrow.disabled = current_index <= 1
@@ -240,11 +207,7 @@ func _on_submit():
 	else:
 		print("提交: ", judgments)
 		
-func _on_minimized():
-	minimized.emit()
-
 func _Quit():
-	closed.emit()
 	queue_free()
 
 # ========== 工具函数 ==========

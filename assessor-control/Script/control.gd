@@ -56,6 +56,56 @@ var _is_start_panel_open := false
 
 @onready var _start_panel: Control = $StartPanel
 
+# ═══════════════════════════════════════════
+# 章节数据管理 — 从外部 JSON 文件加载
+# ═══════════════════════════════════════════
+
+## 当前所处的章节标识
+var _current_chapter: String = "chapter1"
+
+## 运行时缓存的当前章节数据（从 JSON 加载）
+var _current_text_db: Dictionary = {}
+var _current_judgment_data: Array = []
+var _current_operation_data: Array = []
+
+## JSON 数据文件基础路径
+const DATA_BASE_PATH := "res://Data/"
+
+## 从 JSON 文件加载指定章节的数据
+func _load_chapter_data(chapter_key: String) -> void:
+	_current_chapter = chapter_key
+	var base := DATA_BASE_PATH + chapter_key + "/"
+
+	# 加载信息库数据
+	var path := base + "info_library.json"
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.READ)
+		if file:
+			var parsed = JSON.parse_string(file.get_as_text())
+			_current_text_db = parsed if parsed is Dictionary else {}
+			file.close()
+
+	# 加载判断页面数据
+	path = base + "judgment_page.json"
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.READ)
+		if file:
+			var parsed = JSON.parse_string(file.get_as_text())
+			_current_judgment_data = parsed if parsed is Array else []
+			file.close()
+
+	# 加载邮箱页面数据
+	path = base + "operation_page.json"
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.READ)
+		if file:
+			var parsed = JSON.parse_string(file.get_as_text())
+			_current_operation_data = parsed if parsed is Array else []
+			file.close()
+
+	print("已加载章节数据: ", chapter_key)
+
+
 func _ready():
 	#播放背景音乐
 	AudioManager.play_music(bgm_1)
@@ -103,10 +153,62 @@ func _ready():
 	_bgm_slider.value = db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("BGM")))
 	_sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")))
 
-	# 启动抽帧黑幕渐入动画（置于 ColorRect 下方）
+	# ═══ 开场流程 ═══
+
+	# 用黑幕覆盖屏幕，准备播放开场剧情
+	var black_overlay := ColorRect.new()
+	black_overlay.color = Color.BLACK
+	black_overlay.anchor_right = 1.0
+	black_overlay.anchor_bottom = 1.0
+	black_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(black_overlay)
+	move_child(black_overlay, $ColorRect.get_index())
+
+	# 注册 Dialogic 信号接收器
+	Dialogic.signal_event.connect(_on_dialogic_signal)
+
+	# 播放开场剧情（在纯黑背景上显示 AVG 对话框）
+	Dialogic.start("res://Timelines/chapter1_pre.dtl")
+	await Dialogic.timeline_ended
+
+	# 开场剧情结束 → 移除黑幕，启动渐入动画，揭示桌面
+	black_overlay.queue_free()
 	var fade = FADE_IN.instantiate()
 	add_child(fade)
 	move_child(fade, $ColorRect.get_index())
+	await fade.tree_exited
+
+	# 加载第 1 章数据
+	_load_chapter_data("chapter1")
+
+# ═══════════════════════════════════════════
+# Dialogic 信号接收 & 章节切换
+# ═══════════════════════════════════════════
+
+## 接收 Dialogic Timeline 发出的 Signal 事件
+## 匹配章节结束信号时：重置场景 → 从 JSON 加载新章节数据
+func _on_dialogic_signal(argument: Variant):
+	print("Dialogic 信号: ", argument)
+
+	var chapter_key := ""
+	if argument == "chapter1_interect_ended":
+		chapter_key = "chapter1"
+	elif argument == "chapter2_interect_ended":
+		chapter_key = "chapter2"
+	elif argument == "chapter3_main_end":
+		chapter_key = "chapter3"
+
+	if chapter_key == "":
+		return  # 不是章节切换信号，不做处理
+
+	# 重置场景：关闭所有已打开的子页面
+	reset_scene()
+
+	# 从 JSON 加载新章节数据
+	_load_chapter_data(chapter_key)
+
+# ═══════════════════════════════════════════
+
 
 # 更新底部导航栏右侧的日期时间显示（上段时间，下段日期）
 func _update_date_time():
@@ -205,6 +307,19 @@ func _open_item_scene(item_name: String):
 		return
 
 	var instance = scene.instantiate()
+
+	# 注入当前章节数据（若无自定义数据则使用页面内置默认值）
+	match item_name:
+		"信息库":
+			if not _current_text_db.is_empty():
+				instance.text_db = _current_text_db
+		"判断程序":
+			if not _current_judgment_data.is_empty():
+				instance.item_data = _current_judgment_data
+		"邮箱":
+			if not _current_operation_data.is_empty():
+				instance.item_data = _current_operation_data
+
 	# 注册到已打开页面字典
 	_open_pages[item_name] = instance
 	# 页面关闭时自动清理追踪
@@ -216,6 +331,16 @@ func _open_item_scene(item_name: String):
 	add_child(instance)
 	# 将新页面移至底部导航栏下方，确保底栏始终可交互
 	move_child(instance, $AudioPanel.get_index())
+
+
+## 重置场景：关闭所有已打开的子页面，清空追踪字典
+func reset_scene():
+	for item_name in _open_pages.keys():
+		var inst = _open_pages[item_name]
+		if is_instance_valid(inst):
+			inst.queue_free()
+	_open_pages.clear()
+	_is_loading = false
 
 
 ## 页面关闭时从追踪字典中移除
