@@ -2,21 +2,13 @@ extends Control
 
 signal minimized
 # ============================================
-# 审查/判断页面 - Godot 4.x 完整实现
+# 邮箱页面 - Godot 4.x 完整实现
 # ============================================
 
-@export var total_items: int = 6
-@export var auto_jump: bool = true
+# ---- 节点引用：左边邮箱列表容器 ----
+@onready var item_list_container: VBoxContainer = $ItemList
 
-# ---- 节点引用：左边邮箱列表按钮 ----
-@onready var email_1: Button = $ItemList/Email1
-@onready var email_2: Button = $ItemList/Email2
-@onready var email_3: Button = $ItemList/Email3
-@onready var email_4: Button = $ItemList/Email4
-@onready var email_5: Button = $ItemList/Email5
-@onready var email_6: Button = $ItemList/Email6
-
-# 用数组管理，方便循环处理
+# 用数组管理动态生成的按钮
 var email_buttons: Array[Button] = []
 
 #---- 节点引用：上边框 ----
@@ -41,8 +33,8 @@ const C_CURRENT = Color("#689f38")   # 当前（深绿）
 @export var item_data: Array = []
 
 func _ready():
-	# 初始化按钮数组
-	email_buttons = [email_1, email_2, email_3, email_4, email_5, email_6]
+	# 清除场景中预置的按钮，动态生成
+	_rebuild_email_buttons()
 	#退出按钮载入退出事件
 	Quit_btn.pressed.connect(_Quit)
 	#最小化按钮载入最小化事件
@@ -51,17 +43,50 @@ func _ready():
 	_update_all()
 
 
+## 根据 item_data 数量动态重建邮箱按钮
+func _rebuild_email_buttons():
+	# 清除现有按钮
+	for child in item_list_container.get_children():
+		child.queue_free()
+	email_buttons.clear()
+
+	# 根据数据数量创建按钮
+	var count = item_data.size()
+	if count <= 0:
+		count = 6  # 无数据时默认6个占位
+
+	for i in range(count):
+		var btn := Button.new()
+		btn.name = "Email" + str(i + 1)
+		btn.layout_mode = 2
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1, 1))
+		btn.add_theme_font_size_override("font_size", 24)
+		# 应用与场景预设相同的 StyleBoxFlat 样式
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0.9, 0.9, 0.9, 1)
+		style.border_width_left = 1
+		style.border_width_right = 1
+		style.border_width_top = 1
+		style.border_width_bottom = 1
+		style.border_color = Color(0.7, 0.7, 0.7, 1)
+		btn.add_theme_stylebox_override("normal", style)
+
+		item_list_container.add_child(btn)
+		email_buttons.append(btn)
+
+
 func _connect_signals():
-	# 连接6个邮箱按钮
+	# 连接动态生成的邮箱按钮
 	for i in range(email_buttons.size()):
 		email_buttons[i].pressed.connect(_on_email_pressed.bind(i + 1))
 	
 
 # ========== 更新显示 ==========
 func _update_all():
-	_Update_Title()
-	_update_content()#更新右侧文本
-	_update_email_buttons()  # 刷新按钮状态
+	_update_email_buttons()  # 先刷新按钮文本
+	_Update_Title()           # 再设置标题
+	_update_content()
 
 func _Update_Title():
 	if current_index > 0 and current_index <= email_buttons.size():

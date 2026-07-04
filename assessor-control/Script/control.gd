@@ -71,6 +71,9 @@ var _current_operation_data: Array = []
 ## JSON 数据文件基础路径
 const DATA_BASE_PATH := "res://Data/"
 
+## 章节推进顺序（按序进行）
+const CHAPTER_SEQUENCE := ["chapter1", "chapter1.2", "chapter2", "chapter3"]
+
 ## 从 JSON 文件加载指定章节的数据
 func _load_chapter_data(chapter_key: String) -> void:
 	_current_chapter = chapter_key
@@ -182,30 +185,54 @@ func _ready():
 	_load_chapter_data("chapter1")
 
 # ═══════════════════════════════════════════
-# Dialogic 信号接收 & 章节切换
+# Dialogic 信号接收 & 章节结果处理
 # ═══════════════════════════════════════════
 
 ## 接收 Dialogic Timeline 发出的 Signal 事件
-## 匹配章节结束信号时：重置场景 → 从 JSON 加载新章节数据
 func _on_dialogic_signal(argument: Variant):
 	print("Dialogic 信号: ", argument)
+	# 此处可处理 timeline 中发出的其他自定义信号
 
-	var chapter_key := ""
-	if argument == "chapter1_interect_ended":
-		chapter_key = "chapter1"
-	elif argument == "chapter2_interect_ended":
-		chapter_key = "chapter2"
-	elif argument == "chapter3_main_end":
-		chapter_key = "chapter3"
 
-	if chapter_key == "":
-		return  # 不是章节切换信号，不做处理
-
-	# 重置场景：关闭所有已打开的子页面
+## 处理判断页面的提交结果
+func _on_judgment_submitted(passed: bool):
 	reset_scene()
 
-	# 从 JSON 加载新章节数据
-	_load_chapter_data(chapter_key)
+	# 查找当前章节在顺序列表中的索引
+	var idx := CHAPTER_SEQUENCE.find(_current_chapter)
+	var is_last := idx < 0 or idx >= CHAPTER_SEQUENCE.size() - 1
+
+	if passed:
+		if not is_last:
+			# 全部正确 → 播放当前章节 interect → 加载下一章数据
+			var next_chapter: String = CHAPTER_SEQUENCE[idx + 1]
+
+			var interect_path := "res://Timelines/%s_interect.dtl" % _current_chapter
+			if ResourceLoader.exists(interect_path):
+				Dialogic.start(interect_path)
+				await Dialogic.timeline_ended
+
+			var pre_path := "res://Timelines/%s_pre.dtl" % next_chapter
+			if ResourceLoader.exists(pre_path):
+				Dialogic.start(pre_path)
+				await Dialogic.timeline_ended
+
+			_load_chapter_data(next_chapter)
+		else:
+			# 最后一章全对 → 播放真结局
+			var ending_path := "res://Timelines/chapter3_true_ended.dtl"
+			if ResourceLoader.exists(ending_path):
+				Dialogic.start(ending_path)
+				await Dialogic.timeline_ended
+			_load_chapter_data(_current_chapter)
+	else:
+		# 有答错的 → 播放失败 timeline → 重新加载当前章节数据
+		var ended_path := "res://Timelines/%s_ended.dtl" % _current_chapter
+		if ResourceLoader.exists(ended_path):
+			Dialogic.start(ended_path)
+			await Dialogic.timeline_ended
+
+		_load_chapter_data(_current_chapter)
 
 # ═══════════════════════════════════════════
 
@@ -319,6 +346,8 @@ func _open_item_scene(item_name: String):
 		"判断程序":
 			if not _current_judgment_data.is_empty():
 				instance.item_data = _current_judgment_data
+			instance.current_chapter = _current_chapter
+			instance.judgment_submitted.connect(_on_judgment_submitted)
 		"邮箱":
 			if not _current_operation_data.is_empty():
 				instance.item_data = _current_operation_data

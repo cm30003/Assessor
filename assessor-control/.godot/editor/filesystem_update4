@@ -5,3 +5,6 @@ res://Scene/operation_page.tscn
 res://Scene/control.tscn
 res://Script/info_library.gd
 res://Scene/judgment_page.tscn
+res://Data/chapter1.1/info_library.json
+res://Data/chapter2/operation_page.json
+res://Data/chapter1.1/operation_page.json

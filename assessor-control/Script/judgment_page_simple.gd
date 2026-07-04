@@ -1,5 +1,9 @@
 extends Control
 
+signal judgment_submitted(passed: bool)
+signal minimized
+signal closed
+
 # ============================================
 # 审查/判断页面 - Godot 4.x 完整实现
 # ============================================
@@ -23,6 +27,17 @@ extends Control
 var current_index: int = 1
 var judgments: Dictionary = {}  # {1: "safe", 2: "unsafe", ...}
 var progress_bars: Array[Panel] = []
+
+## 当前章节标识（由 control.gd 在实例化时注入）
+var current_chapter: String = "chapter1"
+
+## 各章节正确答案（1-indexed，safe = 安全, unsafe = 异常）
+const CHAPTER_CORRECT_ANSWERS: Dictionary = {
+	"chapter1": {1: "safe", 2: "unsafe", 3: "unsafe", 4: "safe", 5: "unsafe", 6: "safe"},
+	"chapter1.2": {},
+	"chapter2": {},
+	"chapter3": {},
+}
 
 # ---- 颜色 ----
 const C_GRAY    = Color("#c8c8c8")   # 未判断
@@ -184,13 +199,17 @@ func _find_next_unjudged() -> int:
 
 func _on_submit():
 	if judgments.size() < total_items:
-		var missing = []
-		for i in range(1, total_items + 1):
-			if not judgments.has(i):
-				missing.append(i)
-		print("未判断: ", missing)
-	else:
-		print("提交: ", judgments)
+		return  # 有未判断的条目，不做任何事
+
+	# 检查答案是否全部正确
+	var correct = CHAPTER_CORRECT_ANSWERS.get(current_chapter, {})
+	var all_correct := true
+	for i in range(1, total_items + 1):
+		if judgments.get(i) != correct.get(i):
+			all_correct = false
+			break
+
+	judgment_submitted.emit(all_correct)
 		
 func _Quit():
 	queue_free()

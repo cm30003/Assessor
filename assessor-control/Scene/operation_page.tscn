@@ -12,15 +12,6 @@
 bg_color = Color(0.6706895, 0.6706895, 0.6706895, 1)
 shadow_size = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow"]
-bg_color = Color(0.8, 0.8, 0.8, 0.5)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-border_blend = true
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_content"]
 bg_color = Color(0.98, 0.97, 0.94, 1)
 border_width_left = 1
@@ -110,7 +101,7 @@ offset_bottom = 24.5
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("6_16lws")
 theme_override_font_sizes/font_size = 32
-text = "邮箱"
+text = "邮件"
 vertical_alignment = 1
 
 [node name="ItemList" type="VBoxContainer" parent="." unique_id=920460954]
@@ -121,48 +112,6 @@ offset_right = 425.66843
 offset_bottom = 569.5
 scale = Vector2(0.935, 2)
 theme_override_constants/separation = 0
-
-[node name="Email1" type="Button" parent="ItemList" unique_id=264112688]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.10374334, 0.10374365, 0.10374341, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "恭喜你，新同事！"
-
-[node name="Email2" type="Button" parent="ItemList" unique_id=1651672608]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "数据问题修复中。"
-
-[node name="Email3" type="Button" parent="ItemList" unique_id=1039783539]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "今日真理分享"
-
-[node name="Email4" type="Button" parent="ItemList" unique_id=462382124]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "全新地区数据库已上线"
-
-[node name="Email5" type="Button" parent="ItemList" unique_id=1835783578]
-visible = false
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "  ◀  "
-
-[node name="Email6" type="Button" parent="ItemList" unique_id=806943931]
-visible = false
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-text = "  ▶  "
 
 [node name="ContentContainer" type="PanelContainer" parent="." unique_id=1827374420]
 layout_mode = 0
@@ -190,7 +139,6 @@ theme_override_constants/separation = 10
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
 theme_override_font_sizes/font_size = 28
-text = "文本文本文本"
 
 [node name="ContentImage" type="TextureRect" parent="ContentContainer/MarginContainer/VBoxContainer" unique_id=2135504798]
 layout_mode = 2
@@ -206,5 +154,4 @@ offset_right = 1920.0
 offset_bottom = 208.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 60
-text = "邮件标题"
 vertical_alignment = 1

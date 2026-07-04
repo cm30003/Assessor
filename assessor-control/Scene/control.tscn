@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://caaqk4h5ni5pl" path="res://2D/Desk_Icon/桌面图标 资料库 10X10.png" id="8_efncq"]
 [ext_resource type="Texture2D" uid="uid://b7jssxls7qjpn" path="res://2D/Desk_Icon/桌面图标 邮箱.png" id="9_vwb26"]
 [ext_resource type="Texture2D" uid="uid://dk4qtallwh4sq" path="res://2D/Desk_Icon/桌面图标 禁止.png" id="10_immvg"]
-[ext_resource type="Texture2D" uid="uid://cofifbox3mxwt" path="res://2D/开始图标.png" id="12_efncq"]
+[ext_resource type="Texture2D" uid="uid://cofifbox3mxwt" path="res://2D/Desk_Icon/开始图标.png" id="12_efncq"]
 [ext_resource type="Material" uid="uid://bvi7j1kuh1331" path="res://Shader/Televison.tres" id="15_efncq"]
 
 [sub_resource type="Theme" id="Theme_qtu10"]
