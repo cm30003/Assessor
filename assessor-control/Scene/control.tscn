@@ -10,10 +10,10 @@
 [ext_resource type="FontFile" uid="uid://clhakv5m88yni" path="res://Font/NanoDyongSong.ttf" id="5_8ku2i"]
 [ext_resource type="Texture2D" uid="uid://cph48m1fxxu7x" path="res://2D/喇叭.png" id="6_kag2x"]
 [ext_resource type="Texture2D" uid="uid://b4nliexd2dor5" path="res://2D/Desk_Icon/桌面图标 判断程序.png" id="7_0ywqd"]
-[ext_resource type="Texture2D" uid="uid://0i1x0t7l6q60" path="res://2D/246注销、关机.png" id="8_8ku2i"]
 [ext_resource type="Texture2D" uid="uid://caaqk4h5ni5pl" path="res://2D/Desk_Icon/桌面图标 资料库 10X10.png" id="8_efncq"]
 [ext_resource type="Texture2D" uid="uid://b7jssxls7qjpn" path="res://2D/Desk_Icon/桌面图标 邮箱.png" id="9_vwb26"]
 [ext_resource type="Texture2D" uid="uid://dk4qtallwh4sq" path="res://2D/Desk_Icon/桌面图标 禁止.png" id="10_immvg"]
+[ext_resource type="Texture2D" uid="uid://cofifbox3mxwt" path="res://2D/开始图标.png" id="12_efncq"]
 [ext_resource type="Material" uid="uid://bvi7j1kuh1331" path="res://Shader/Televison.tres" id="15_efncq"]
 
 [sub_resource type="Theme" id="Theme_qtu10"]
@@ -35,9 +35,6 @@ bg_color = Color(0.80784315, 0.7921569, 0.7607843, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee4bf"]
 bg_color = Color(0.69135666, 0.69135696, 0.6913565, 1)
 shadow_size = 5
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kbped"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dd1r"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -369,7 +366,7 @@ theme_override_fonts/font = ExtResource("5_8ku2i")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_hgy70")
 text = "关机"
-icon = ExtResource("8_8ku2i")
+icon = ExtResource("12_efncq")
 alignment = 0
 expand_icon = true
 
@@ -432,7 +429,7 @@ theme_override_font_sizes/font_size = 40
 theme_override_icons/icon = ExtResource("4_yx3qh")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ee4bf")
 text = "开始"
-icon = SubResource("CompressedTexture2D_kbped")
+icon = ExtResource("12_efncq")
 expand_icon = true
 
 [node name="Audio" type="Button" parent="Bottom_navigation" unique_id=1882607456]

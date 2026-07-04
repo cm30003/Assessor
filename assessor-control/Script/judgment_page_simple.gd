@@ -31,22 +31,7 @@ const C_RED     = Color("#f44336")   # 异常
 const C_CURRENT = Color("#689f38")   # 当前（深绿）
 
 # ---- 示例数据 ----
-@export var item_data: Array = [
-	{"text": "民科2556：所谓登月就是阴谋，地球是平的！不要在信那些别有用心之人编造的谎言了。人类需要新的科学，走向新的未来！我们必须和外星人联合，打到那些虚伪的机构和学阀！", "img": "","Location_index":1},
-	{"text": "蹲个弟弟。
-有没有人来一起喝酒啊，我就在这个酒吧等你。打车到【已编辑】，我请你喝酒，先到先得。", "img": "res://2D/backgrounds/a2.png"},
-	{"text": "家人们，我家基米丢了，能帮我找找么？", "img": "res://2D/backgrounds/jimi.png"},
-	{"text": "一个半罐是半罐，两个半罐是一罐；三个半罐是一罐半，四个半罐是两罐；五个半罐是两罐半，六个半罐是三满罐；七个、八个、九个半罐，请你算算是多少罐。", "img":"res://2D/backgrounds/fl.png"},
-	{"text": "匿名用户257
-这个班不想上了，加了好几个小时班，下楼地铁还晚点了，现在连打个车都打不到。
-愿天堂没有加班", "img": ""},
-	{"text": "匿名用户6a8：
-V我50
-匿名用户16u：
-不V你50
-匿名用户775：
-就V他50", "img": ""},
-]
+@export var item_data: Array = []
 
 func _ready():
 	_setup_progress_bars()
@@ -62,7 +47,7 @@ func _setup_progress_bars():
 	for i in range(total_items):
 		var bar = Panel.new()
 		bar.name = "Bar" + str(i + 1)
-		bar.custom_minimum_size = Vector2(70, 32)
+		bar.custom_minimum_size = Vector2(50, 22)
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 		var style = StyleBoxFlat.new()
@@ -99,17 +84,17 @@ func _update_bars():
 		if i + 1 == current_index:
 			# 当前对象：深绿色 + 放大
 			style.bg_color = C_CURRENT
-			_tween_scale(bar, Vector2(1.3, 1.3))
-			bar.z_index = 10
+			_tween_scale(bar, Vector2(0.9, 1.1))
+			bar.z_index = 0
 		elif judgments.has(i + 1):
 			# 已判断
 			style.bg_color = C_GREEN if judgments[i + 1] == "safe" else C_RED
-			_tween_scale(bar, Vector2(1.0, 1.0))
+			_tween_scale(bar, Vector2(0.8, 1.0))
 			bar.z_index = 0
 		else:
 			# 未判断
 			style.bg_color = C_GRAY
-			_tween_scale(bar, Vector2(1.0, 1.0))
+			_tween_scale(bar, Vector2(0.8, 1.0))
 			bar.z_index = 0
 
 		bar.add_theme_stylebox_override("panel", style)

@@ -2,13 +2,13 @@ extends Control
 
 signal minimized
 # ============================================
-# Éó²é/ÅĞ¶ÏÒ³Ãæ - Godot 4.x ÍêÕûÊµÏÖ
+# å®¡æŸ¥/åˆ¤æ–­é¡µé¢ - Godot 4.x å®Œæ•´å®ç°
 # ============================================
 
 @export var total_items: int = 6
 @export var auto_jump: bool = true
 
-# ---- ½ÚµãÒıÓÃ£º×ó±ßÓÊÏäÁĞ±í°´Å¥ ----
+# ---- èŠ‚ç‚¹å¼•ç”¨ï¼šå·¦è¾¹é‚®ç®±åˆ—è¡¨æŒ‰é’® ----
 @onready var email_1: Button = $ItemList/Email1
 @onready var email_2: Button = $ItemList/Email2
 @onready var email_3: Button = $ItemList/Email3
@@ -16,84 +16,52 @@ signal minimized
 @onready var email_5: Button = $ItemList/Email5
 @onready var email_6: Button = $ItemList/Email6
 
-# ÓÃÊı×é¹ÜÀí£¬·½±ãÑ­»·´¦Àí
+# ç”¨æ•°ç»„ç®¡ç†ï¼Œæ–¹ä¾¿å¾ªç¯å¤„ç†
 var email_buttons: Array[Button] = []
 
-#---- ½ÚµãÒıÓÃ£ºÉÏ±ß¿ò ----
+#---- èŠ‚ç‚¹å¼•ç”¨ï¼šä¸Šè¾¹æ¡† ----
 @onready var Quit_btn: Button = $BackGroundImage/Top_Line/Quit_Button
 @onready var minimization_Button: Button = $BackGroundImage/Top_Line/minimization_Button
-# ---- ½ÚµãÒıÓÃ£ºÓÒ±ßÄÚÈİÇø ----
+# ---- èŠ‚ç‚¹å¼•ç”¨ï¼šå³è¾¹å†…å®¹åŒº ----
 @onready var current_label: Label = $Title
 @onready var content_image: TextureRect = $ContentContainer/MarginContainer/VBoxContainer/ContentImage
 @onready var content_text: Label = $ContentContainer/MarginContainer/VBoxContainer/ContentText
-# ---- ×´Ì¬ ----
+# ---- çŠ¶æ€ ----
 var current_index: int = 1
 var judgments: Dictionary = {}  # {1: "safe", 2: "unsafe", ...}
 var progress_bars: Array[Panel] = []
 
-# ---- ÑÕÉ« ----
-const C_GRAY    = Color("#c8c8c8")   # Î´ÅĞ¶Ï
-const C_GREEN   = Color("#8bc34a")   # °²È«
-const C_RED     = Color("#f44336")   # Òì³£
-const C_CURRENT = Color("#689f38")   # µ±Ç°£¨ÉîÂÌ£©
+# ---- é¢œè‰² ----
+const C_GRAY    = Color("#c8c8c8")   # æœªåˆ¤æ–­
+const C_GREEN   = Color("#8bc34a")   # å®‰å…¨
+const C_RED     = Color("#f44336")   # å¼‚å¸¸
+const C_CURRENT = Color("#689f38")   # å½“å‰ï¼ˆæ·±ç»¿ï¼‰
 
-# ---- Ê¾ÀıÊı¾İ ----
-@export var item_data: Array = [
-	{
-	"text": "
-	¹§Ï²Äã£¬ĞÂÍ¬ÊÂ£¡
-	ĞĞÕş²¿
-	¹§Ï²Äã£¡µ±Äã¿´µ½ÕâÌõĞÅÏ¢Ê±£¬ÄãÕıÔÚ²Î¼Ó»òÒÑ¾­Í¨¹ıÁË¹«¹²ÎÈ¶¨¾ÖµÄÈëÖ°¿¼ºË£¬¼´½«³ÉÎªÒ»ÃûÎÈ¶¨¾Ö¹ÍÔ±£¬ÎªÊØ»¤¹ú¼ÒµÄÎÈ¶¨Óë°²È«¹±Ï××Ô¼ºµÄÒ»·İÁ¦Á¿£¡Ïà¹Ø»ù´¡ĞÅÏ¢µÄµµ°¸È¨ÏŞÒÑ¿ª·Å£¬ÇëËæÊ±²é¿´¡£
-	½âËøÎÄµµ£º¹«¹²ÎÈ¶¨¾Ö ĞÅÏ¢¼ì²â²¿ Ê§´«ÊÂÎñ²¿", 
-	"img": "res://assets/item1.png"
-	},
-	{
-	"text": "
-	Êı¾İÎÊÌâĞŞ¸´ÖĞ¡£
-	Ê§´«²¿
-	ÓÉÓÚĞÂµÄÒ»ÂÖÈÏÖª×÷Õ½¹ıÓÚ³É¹¦£¬Êı¾İ¿â´óÁ¿»ù´¡ÎÄµµ¶ªÊ§¡£¶ªÊ§Êı¾İÕıÔÚ½ô¼±ÇÀ¾ÈÖĞ£¬ÎÒÃÇ»áÊµÊ±¸üĞÂ±»ÕÒ»ØµÄÊı¾İÎÄµµ£¬¹ı¶àµÄ±§Ô¹ÊÇÃ»ÓĞÓÃµÄ£¡
-	½âËøÎÄµµ£º°¢²¨ÂŞ¼Æ»® RO-1454", 
-	"img": "res://assets/item2.png"
-	},
-	{"text": "
-	½ñÈÕÕæÀí·ÖÏí
-	ÕæÀí²¿
-	·ÖÏíÍ¼Æ¬£ºÎÒµÄÁÚ¾ÓÀÏÎâ£¬Çë×¢Òâ£ºRO-0222¾ø¶ÔÓëÕæÀí²¿ÎŞ¹Ø£¬Çë×¢ÒâÇø·ÖRO-0222ÓëÆÕÍ¨Ã¨µÄÇø±ğ¡£
-	Ò»Ö»Ã¨Ó¦¸ÃÖÁÉÙ°üÀ¨£º²»¶àÓÚÁ½Ö»ÑÛ¾¦¡¢²»¶àÓÚÁ½Ö»¶ú¶ä¡¢Ò»ÕÅ×ì¡¢Ò»¸ù³¤ÔÚºóÃæµÄÎ²°Í¡£", 
-	"img": "res://assets/item3.png"
-	},
-	{"text": "
-	È«ĞÂµØÇøÊı¾İ¿âÒÑÉÏÏß
-	ĞÅÏ¢²¿
-	ÔÚĞÅÏ¢²¿Ô±¹¤µÄ²»Ğ¸Å¬Á¦ÏÂ£¬Ò»¼ü²éÑ¯µØÇø¹¦ÄÜÏÖÒÑÉÏÏß¡£µ±Ìû×Óº¬ÓĞÇøÓò±àÂëÊ±£¬Ö»ĞèÒªÊäÈëÕâĞ©×Ô´øµÄ8Î»Êı×Ö£¬¼´¿É»ñÈ¡¸ÃµØÇøµÄ¾ßÌåÎ»ÖÃºÍÏà¹ØĞÅÏ¢¡£Ä³Ğ©²¿ÃÅµÄÔ±¹¤Çë×¢Òâ£¬Á¬×î»ù´¡µÄÊı¾İ¿âÎ¬»¤Éı¼¶¶¼×ö²»ºÃ£¬ºÜÄÑÈÃÈËÏàĞÅÄãÃÇ²»ÊÇ·¹Í°¡£
-	Çë×¢Òâ£¬¸Ã¹¦ÄÜ±»½ûÖ¹¶ÔÎÈ¶¨¾Ö¹ÍÔ±Ê¹ÓÃ£¬²»´æÔÚ±àÂëµÄÍøÕ¾ÎÒÒ²±ä²»³öÀ´¡£",
-	 "img": ""
-	},
-	{"text": "ÓÃ»§E  µÚÎåÌõĞÅÏ¢ÄÚÈİ", "img": ""},
-	{"text": "ÓÃ»§F  µÚÁùÌõĞÅÏ¢ÄÚÈİ", "img": ""},
-]
+# ---- ç¤ºä¾‹æ•°æ® ----
+@export var item_data: Array = []
 
 func _ready():
-	# ³õÊ¼»¯°´Å¥Êı×é
+	# åˆå§‹åŒ–æŒ‰é’®æ•°ç»„
 	email_buttons = [email_1, email_2, email_3, email_4, email_5, email_6]
-	#ÍË³ö°´Å¥ÔØÈëÍË³öÊÂ¼ş
+	#é€€å‡ºæŒ‰é’®è½½å…¥é€€å‡ºäº‹ä»¶
 	Quit_btn.pressed.connect(_Quit)
-	#×îĞ¡»¯°´Å¥ÔØÈë×îĞ¡»¯ÊÂ¼ş
+	#æœ€å°åŒ–æŒ‰é’®è½½å…¥æœ€å°åŒ–äº‹ä»¶
 	minimization_Button.pressed.connect(_on_minimized)
 	_connect_signals()
 	_update_all()
 
 
 func _connect_signals():
-	# Á¬½Ó6¸öÓÊÏä°´Å¥
+	# è¿æ¥6ä¸ªé‚®ç®±æŒ‰é’®
 	for i in range(email_buttons.size()):
 		email_buttons[i].pressed.connect(_on_email_pressed.bind(i + 1))
 	
 
-# ========== ¸üĞÂÏÔÊ¾ ==========
+# ========== æ›´æ–°æ˜¾ç¤º ==========
 func _update_all():
-	_update_content()#¸üĞÂÓÒ²àÎÄ±¾
-	_update_email_buttons()  # Ë¢ĞÂ°´Å¥×´Ì¬
+	_Update_Title()
+	_update_content()#æ›´æ–°å³ä¾§æ–‡æœ¬
+	_update_email_buttons()  # åˆ·æ–°æŒ‰é’®çŠ¶æ€
 
 func _Update_Title():
 	if current_index > 0 and current_index <= email_buttons.size():
@@ -104,53 +72,53 @@ func _update_content():
 		var data = item_data[current_index - 1]
 		content_text.text = data.get("text", "")
 		
-		# ÉèÖÃ×ÖÌå´óĞ¡£¨Èç¹ûÄãĞèÒªµÄ»°£©
+		# è®¾ç½®å­—ä½“å¤§å°ï¼ˆå¦‚æœä½ éœ€è¦çš„è¯ï¼‰
 		content_text.add_theme_font_size_override("font_size", 28)
 		
-		# ¹Ø¼ü£º¿ªÆôÖÇÄÜ»»ĞĞ£¬ÈÃÎÄ±¾ÔÚÈİÆ÷¿í¶ÈÄÚ×Ô¶¯»»ĞĞ
+		# å…³é”®ï¼šå¼€å¯æ™ºèƒ½æ¢è¡Œï¼Œè®©æ–‡æœ¬åœ¨å®¹å™¨å®½åº¦å†…è‡ªåŠ¨æ¢è¡Œ
 		content_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		
-		# È·±£ÎÄ±¾ºáÏòÌîÂúÈİÆ÷£¬²»³¬³ö±ß½ç
+		# ç¡®ä¿æ–‡æœ¬æ¨ªå‘å¡«æ»¡å®¹å™¨ï¼Œä¸è¶…å‡ºè¾¹ç•Œ
 		content_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		
 		var path = data.get("img", "")
 		content_image.texture = load(path) if ResourceLoader.exists(path) else null
 
-# Ë¢ĞÂÓÊÏä°´Å¥µÄÏÔÊ¾×´Ì¬
+# åˆ·æ–°é‚®ç®±æŒ‰é’®çš„æ˜¾ç¤ºçŠ¶æ€
 func _update_email_buttons():
 	for i in range(email_buttons.size()):
 		var btn = email_buttons[i]
 		var index = i + 1
 		
-		# ´Ó item_data ÖĞÌáÈ¡±êÌâ£¨È¡ text µÄµÚÒ»ĞĞ×÷ÎªÓÊ¼şÃû£©
+		# ä» item_data ä¸­æå–æ ‡é¢˜ï¼ˆå– text çš„ç¬¬ä¸€è¡Œä½œä¸ºé‚®ä»¶åï¼‰
 		var title = ""
 		if index <= item_data.size():
 			var full_text = item_data[index - 1].get("text", "")
 			var lines = full_text.split("\n")
-			title = lines[0] if lines.size() > 0 else "µÚ" + _to_chinese(index) + "Ìõ"
+			title = lines[0] if lines.size() > 0 else "ç¬¬" + _to_chinese(index) + "æ¡"
 		else:
-			title = "µÚ" + _to_chinese(index) + "Ìõ"
+			title = "ç¬¬" + _to_chinese(index) + "æ¡"
 		
-		# »ù´¡ÎÄ±¾£¨ÓÊ¼şÃû£©
+		# åŸºç¡€æ–‡æœ¬ï¼ˆé‚®ä»¶åï¼‰
 		var btn_text = title
 		
-		# ÒÑÅĞ¶ÏµÄ±ê¼Ç
+		# å·²åˆ¤æ–­çš„æ ‡è®°
 		if judgments.has(index):
-			var status = "°²È«" if judgments[index] == "safe" else "Òì³£"
+			var status = "å®‰å…¨" if judgments[index] == "safe" else "å¼‚å¸¸"
 			btn_text += " [" + status + "]"
 			btn.modulate = C_GREEN if judgments[index] == "safe" else C_RED
 		else:
-			btn.modulate = C_GRAY  # Î´ÅĞ¶Ï»ÒÉ«
+			btn.modulate = C_GRAY  # æœªåˆ¤æ–­ç°è‰²
 		
-		# µ±Ç°Ñ¡ÖĞ¸ßÁÁ
+		# å½“å‰é€‰ä¸­é«˜äº®
 		if index == current_index:
 			btn.modulate = C_CURRENT
-			btn_text += " ¡û"  # ±ê¼Çµ±Ç°Ïî
+			btn_text += " â†"  # æ ‡è®°å½“å‰é¡¹
 		
 		btn.text = btn_text
 
 
-# ========== ÓÊÏä°´Å¥»Øµ÷ ==========
+# ========== é‚®ç®±æŒ‰é’®å›è°ƒ ==========
 func _on_email_pressed(index: int):
 	current_index = index
 	_update_all()
@@ -160,13 +128,13 @@ func _Quit():
 
 func _on_minimized():
 	minimized.emit()
-# ========== ¹¤¾ßº¯Êı ==========
+# ========== å·¥å…·å‡½æ•° ==========
 func _to_chinese(n: int) -> String:
-	var c = ["Áã", "Ò»", "¶ş", "Èı", "ËÄ", "Îå", "Áù", "Æß", "°Ë", "¾Å", "Ê®"]
+	var c = ["é›¶", "ä¸€", "äºŒ", "ä¸‰", "å››", "äº”", "å…­", "ä¸ƒ", "å…«", "ä¹", "å"]
 	if n <= 10: return c[n]
-	if n < 20: return "Ê®" + (c[n - 10] if n != 10 else "")
+	if n < 20: return "å" + (c[n - 10] if n != 10 else "")
 	var t = n / 10
 	var o = n % 10
-	var r = c[t] + "Ê®"
+	var r = c[t] + "å"
 	if o > 0: r += c[o]
 	return r

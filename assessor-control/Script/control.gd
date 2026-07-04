@@ -237,8 +237,11 @@ func _open_item_from_icon(item: TextureRect):
 		return
 	# 页面已存在（未关闭）
 	if _open_pages.has(item_name):
-		# 如果是最小化状态则恢复，否则不做任何事
-		if not _open_pages[item_name].visible:
+		var p = _open_pages[item_name]
+		# 防止引用已被释放的实例
+		if not is_instance_valid(p):
+			_open_pages.erase(item_name)
+		elif not p.visible:
 			_restore_page(item_name)
 		return
 	_is_loading = true
@@ -322,9 +325,8 @@ func _open_item_scene(item_name: String):
 
 	# 注册到已打开页面字典
 	_open_pages[item_name] = instance
-	# 页面关闭时自动清理追踪
-	if instance.has_signal("closed"):
-		instance.closed.connect(_on_page_closed.bind(item_name))
+	# 页面实例被销毁时自动清理追踪字典
+	instance.tree_exited.connect(_on_page_closed.bind(item_name))
 	# 页面最小化时隐藏
 	if instance.has_signal("minimized"):
 		instance.minimized.connect(_on_page_minimized.bind(item_name))
