@@ -4,7 +4,9 @@ signal minimized
 signal closed
 
 # 搜索关键词 → 文本内容映射表（可自由增删）
-@export var text_db := {}
+@export var text_db := {
+	
+}
 
 @onready var _line_edit: LineEdit = $Panel/SearchHBox/LineEdit
 @onready var _search_hbox: Panel = $Panel/SearchHBox

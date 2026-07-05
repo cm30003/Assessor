@@ -72,7 +72,7 @@ var _current_operation_data: Array = []
 const DATA_BASE_PATH := "res://Data/"
 
 ## 章节推进顺序（按序进行）
-const CHAPTER_SEQUENCE := ["chapter1", "chapter1.2", "chapter2", "chapter3"]
+const CHAPTER_SEQUENCE := ["chapter1.1", "chapter1.2", "chapter2", "chapter3"]
 
 ## 从 JSON 文件加载指定章节的数据
 func _load_chapter_data(chapter_key: String) -> void:
@@ -182,7 +182,7 @@ func _ready():
 	await fade.tree_exited
 
 	# 加载第 1 章数据
-	_load_chapter_data("chapter1")
+	_load_chapter_data("chapter1.1")
 
 # ═══════════════════════════════════════════
 # Dialogic 信号接收 & 章节结果处理
