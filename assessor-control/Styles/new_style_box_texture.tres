@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://djb6yn18of6tg"]
+
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="1_yei0p"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="2_782vy"]
+
+[sub_resource type="Resource" id="Resource_0huo2"]
+script = ExtResource("1_yei0p")
+
+[resource]
+script = ExtResource("2_782vy")
+name = "new_style_box_texture"
+layer_info = {
+"": SubResource("Resource_0huo2")
+}
+metadata/_latest_layer = ""

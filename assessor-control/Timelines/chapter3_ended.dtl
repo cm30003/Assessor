@@ -1,6 +1,9 @@
-[background fade="0.0"]
+[background arg="res://2D/backgrounds/pc1.png" fade="0.0"]
+[style name="default_style"]
+audio music "res://music/BGM1.mp3"
 数据库: 我按照指示输入了密码，我也不知道为什么我要这么做
 档案里的那些信息，让我很难理解，也许不需要理解太多，按照流程去做就好。
+[background fade="0.0"]
 光芒闪烁，世界开始旋转。
 我又有点困了，也许睡一觉明天就会更好吧。
 [signal arg="chapter3_end_ended"]

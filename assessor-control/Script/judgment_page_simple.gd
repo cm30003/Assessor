@@ -17,6 +17,7 @@ signal closed
 @onready var left_arrow: Button = $Panel/ButtonContainer/LeftArrow
 @onready var right_arrow: Button = $Panel/ButtonContainer/RightArrow
 @onready var content_image: TextureRect = $Panel/ContentContainer/MarginContainer/VBoxContainer/ContentImage
+@onready var local_index: Label = $Panel/ContentContainer/MarginContainer/VBoxContainer/Local_index
 @onready var content_text: Label = $Panel/ContentContainer/MarginContainer/VBoxContainer/ContentText
 @onready var submit_btn: Button = $Panel/ButtonContainer/SubmitButton
 @onready var safe_btn: Button = $Panel/ButtonContainer/SafeButton
@@ -28,16 +29,11 @@ var current_index: int = 1
 var judgments: Dictionary = {}  # {1: "safe", 2: "unsafe", ...}
 var progress_bars: Array[Panel] = []
 
+## 正确答案数组（由 control.gd 从 JSON 注入，1-indexed: ["safe", "unsafe", ...]）
+var correct_answers: Array = []
+
 ## 当前章节标识（由 control.gd 在实例化时注入）
 var current_chapter: String = "chapter1"
-
-## 各章节正确答案（1-indexed，safe = 安全, unsafe = 异常）
-const CHAPTER_CORRECT_ANSWERS: Dictionary = {
-	"chapter1": {1: "safe", 2: "unsafe", 3: "unsafe", 4: "safe", 5: "unsafe", 6: "safe"},
-	"chapter1.2": {},
-	"chapter2": {},
-	"chapter3": {},
-}
 
 # ---- 颜色 ----
 const C_GRAY    = Color("#c8c8c8")   # 未判断
@@ -49,6 +45,8 @@ const C_CURRENT = Color("#689f38")   # 当前（深绿）
 @export var item_data: Array = []
 
 func _ready():
+	if item_data.size() > 0:
+		total_items = item_data.size()
 	_setup_progress_bars()
 	_connect_signals()
 	_update_all()
@@ -127,6 +125,7 @@ func _update_content():
 	if current_index <= item_data.size():
 		var data = item_data[current_index - 1]
 		content_text.text = data.get("text", "")
+		local_index.text = data.get("Location_index", "")
 		
 		# 设置字体大小（如果你需要的话）
 		# content_text.add_theme_font_size_override("font_size", 56)
@@ -202,10 +201,10 @@ func _on_submit():
 		return  # 有未判断的条目，不做任何事
 
 	# 检查答案是否全部正确
-	var correct = CHAPTER_CORRECT_ANSWERS.get(current_chapter, {})
 	var all_correct := true
-	for i in range(1, total_items + 1):
-		if judgments.get(i) != correct.get(i):
+	for i in range(total_items):
+		var expected: String = correct_answers[i] if i < correct_answers.size() else ""
+		if judgments.get(i + 1) != expected:
 			all_correct = false
 			break
 

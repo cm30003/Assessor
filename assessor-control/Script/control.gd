@@ -61,18 +61,38 @@ var _is_start_panel_open := false
 # ═══════════════════════════════════════════
 
 ## 当前所处的章节标识
-var _current_chapter: String = "chapter1"
+var _current_chapter: String = "chapter1.1"
 
 ## 运行时缓存的当前章节数据（从 JSON 加载）
 var _current_text_db: Dictionary = {}
 var _current_judgment_data: Array = []
+var _current_judgment_answers: Array = []
 var _current_operation_data: Array = []
 
 ## JSON 数据文件基础路径
 const DATA_BASE_PATH := "res://Data/"
 
-## 章节推进顺序（按序进行）
-const CHAPTER_SEQUENCE := ["chapter1.1", "chapter1.2", "chapter2", "chapter3"]
+## 章节流程配置（从 chapter_flow.json 加载）
+var _chapter_flow: Dictionary = {}
+
+
+## 加载章节流程配置文件
+func _load_chapter_flow() -> void:
+	var path := DATA_BASE_PATH + "chapter_flow.json"
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.READ)
+		if file:
+			var parsed = JSON.parse_string(file.get_as_text())
+			_chapter_flow = parsed if parsed is Dictionary else {}
+			file.close()
+
+
+## 播放流程中的 timeline 列表（跳过不存在的文件）
+func _play_timelines(list: Array) -> void:
+	for path in list:
+		if ResourceLoader.exists(path):
+			Dialogic.start(path)
+			await Dialogic.timeline_ended
 
 ## 从 JSON 文件加载指定章节的数据
 func _load_chapter_data(chapter_key: String) -> void:
@@ -88,13 +108,19 @@ func _load_chapter_data(chapter_key: String) -> void:
 			_current_text_db = parsed if parsed is Dictionary else {}
 			file.close()
 
-	# 加载判断页面数据
+	# 加载判断页面数据（新格式: {items: [...], answers: [...]}）
 	path = base + "judgment_page.json"
 	if FileAccess.file_exists(path):
 		var file := FileAccess.open(path, FileAccess.READ)
 		if file:
 			var parsed = JSON.parse_string(file.get_as_text())
-			_current_judgment_data = parsed if parsed is Array else []
+			if parsed is Dictionary:
+				_current_judgment_data = parsed.get("items", [])
+				_current_judgment_answers = parsed.get("answers", [])
+			else:
+				# 兼容旧版纯数组格式（无 answers 字段）
+				_current_judgment_data = parsed if parsed is Array else []
+				_current_judgment_answers = []
 			file.close()
 
 	# 加载邮箱页面数据
@@ -110,8 +136,6 @@ func _load_chapter_data(chapter_key: String) -> void:
 
 
 func _ready():
-	#播放背景音乐
-	AudioManager.play_music(bgm_1)
 	# 初始化日期时间显示，并启动每秒刷新
 	_update_date_time()
 	var timer := Timer.new()
@@ -156,7 +180,10 @@ func _ready():
 	_bgm_slider.value = db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("BGM")))
 	_sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")))
 
-	# ═══ 开场流程 ═══
+	# ═══ 开场流程（由 chapter_flow.json 驱动） ═══
+
+	# 加载流程配置
+	_load_chapter_flow()
 
 	# 用黑幕覆盖屏幕，准备播放开场剧情
 	var black_overlay := ColorRect.new()
@@ -170,9 +197,11 @@ func _ready():
 	# 注册 Dialogic 信号接收器
 	Dialogic.signal_event.connect(_on_dialogic_signal)
 
-	# 播放开场剧情（在纯黑背景上显示 AVG 对话框）
-	Dialogic.start("res://Timelines/chapter1_pre.dtl")
-	await Dialogic.timeline_ended
+	# 播放开场剧情（从 JSON 读取路径）
+	var initial_timeline: String = _chapter_flow.get("initial", {}).get("timeline", "")
+	if initial_timeline != "" and ResourceLoader.exists(initial_timeline):
+		Dialogic.start(initial_timeline)
+		await Dialogic.timeline_ended
 
 	# 开场剧情结束 → 移除黑幕，启动渐入动画，揭示桌面
 	black_overlay.queue_free()
@@ -181,8 +210,9 @@ func _ready():
 	move_child(fade, $ColorRect.get_index())
 	await fade.tree_exited
 
-	# 加载第 1 章数据
-	_load_chapter_data("chapter1.1")
+	# 加载初始章节数据
+	var initial_chapter: String = _chapter_flow.get("initial", {}).get("chapter", "chapter1.1")
+	_load_chapter_data(initial_chapter)
 
 # ═══════════════════════════════════════════
 # Dialogic 信号接收 & 章节结果处理
@@ -194,45 +224,32 @@ func _on_dialogic_signal(argument: Variant):
 	# 此处可处理 timeline 中发出的其他自定义信号
 
 
-## 处理判断页面的提交结果
+## 处理判断页面的提交结果（由 chapter_flow.json 驱动）
 func _on_judgment_submitted(passed: bool):
 	reset_scene()
 
-	# 查找当前章节在顺序列表中的索引
-	var idx := CHAPTER_SEQUENCE.find(_current_chapter)
-	var is_last := idx < 0 or idx >= CHAPTER_SEQUENCE.size() - 1
+	var chapters: Dictionary = _chapter_flow.get("chapters", {})
+	var entry: Dictionary = chapters.get(_current_chapter, {})
+	if entry.is_empty():
+		return
 
 	if passed:
-		if not is_last:
-			# 全部正确 → 播放当前章节 interect → 加载下一章数据
-			var next_chapter: String = CHAPTER_SEQUENCE[idx + 1]
+		# 播放通过后的 timeline 列表
+		var timelines: Array = entry.get("on_pass", [])
+		await _play_timelines(timelines)
 
-			var interect_path := "res://Timelines/%s_interect.dtl" % _current_chapter
-			if ResourceLoader.exists(interect_path):
-				Dialogic.start(interect_path)
-				await Dialogic.timeline_ended
-
-			var pre_path := "res://Timelines/%s_pre.dtl" % next_chapter
-			if ResourceLoader.exists(pre_path):
-				Dialogic.start(pre_path)
-				await Dialogic.timeline_ended
-
+		var next_chapter: String = entry.get("next", "")
+		if next_chapter != "":
 			_load_chapter_data(next_chapter)
 		else:
-			# 最后一章全对 → 播放真结局
-			var ending_path := "res://Timelines/chapter3_true_ended.dtl"
-			if ResourceLoader.exists(ending_path):
-				Dialogic.start(ending_path)
-				await Dialogic.timeline_ended
 			_load_chapter_data(_current_chapter)
 	else:
-		# 有答错的 → 播放失败 timeline → 重新加载当前章节数据
-		var ended_path := "res://Timelines/%s_ended.dtl" % _current_chapter
-		if ResourceLoader.exists(ended_path):
-			Dialogic.start(ended_path)
-			await Dialogic.timeline_ended
+		# 播放失败后的 timeline 列表
+		var timelines: Array = entry.get("on_fail", [])
+		await _play_timelines(timelines)
 
 		_load_chapter_data(_current_chapter)
+
 
 # ═══════════════════════════════════════════
 
@@ -346,6 +363,8 @@ func _open_item_scene(item_name: String):
 		"判断程序":
 			if not _current_judgment_data.is_empty():
 				instance.item_data = _current_judgment_data
+			if not _current_judgment_answers.is_empty():
+				instance.correct_answers = _current_judgment_answers
 			instance.current_chapter = _current_chapter
 			instance.judgment_submitted.connect(_on_judgment_submitted)
 		"邮箱":

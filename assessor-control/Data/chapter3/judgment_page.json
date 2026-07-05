@@ -1,1 +1,30 @@
-[]
+{
+  "items": [
+	{
+	  "text": "这是第一条信息",
+	  "img": "",
+	  "Location_index": ""
+	},
+	{
+	  "text": "这是第二条信息",
+	  "img": "",
+	  "Location_index": ""
+	},
+	{
+	  "text": "这是第三条信息",
+	  "img": "",
+	  "Location_index": ""
+	},
+	{
+	  "text": "这是第四条信息",
+	  "img": "",
+	  "Location_index": ""
+	},
+	{
+	  "text": "这是第五条信息",
+	  "img": "",
+	  "Location_index": ""
+	}
+],
+  "answers": ["unsafe", "safe", "safe", "unsafe", "safe"]
+}

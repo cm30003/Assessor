@@ -1,0 +1,29 @@
+{
+  "initial": {
+	"timeline": "res://Timelines/chapter1_pre.dtl",
+	"chapter": "chapter1.1"
+  },
+  "chapters": {
+	"chapter1.1": {
+	  "on_pass": ["res://Timelines/chapter1_interect.dtl"],
+	  "on_fail": ["res://Timelines/chapter1_ended.dtl"],
+	  "next": "chapter1.2"
+	},
+	"chapter1.2": {
+	  "on_pass": ["res://Timelines/chapter1_finished.dtl", "res://Timelines/chapter2_main.dtl"],
+	  "on_fail": ["res://Timelines/chapter12_ended.dtl"],
+	  "next": "chapter2"
+	},
+	"chapter2": {
+	  "on_pass": ["res://Timelines/chapter2_interect.dtl", "res://Timelines/chapter3_main.dtl"],
+	  "on_fail": ["res://Timelines/chapter2_ended.dtl"],
+	  "next": "chapter3"
+	},
+	"chapter3": {
+	  "on_pass": ["res://Timelines/chapter3_ended.dtl"],
+	  "on_fail": [],
+	  "special": "res://Timelines/chapter3_true_ended.dtl",
+	  "next": ""
+	}
+  }
+}

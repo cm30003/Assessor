@@ -1,7 +1,9 @@
+[style name="default_style"]
+audio music "res://music/BGM1.mp3"
 正在启动......
 join 伊利斯 (1 3) center [animation="Fade In"]
 伊利斯: 啊——，测试测试，看的到吗？
-[background arg="res://2D/backgrounds/corridor1.png" fade="1.0"]
+[background arg="res://2D/backgrounds/room1.png" fade="1.0"]
 伊利斯: 欢迎来到稳定局。终于等到你，恭喜入职文档处理中心。我是信息检测部13号办公室的主管伊莉丝，以后我们就是一起工作的同事啦。
 眼前的女人的笑容让人觉得熟悉又亲切，又稍微有点瘆人。
 update 伊利斯 (1 2) [fade="Fade Cross"]
