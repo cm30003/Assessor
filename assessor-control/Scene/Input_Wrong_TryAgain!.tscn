@@ -1,5 +1,29 @@
 [gd_scene format=3 uid="uid://jwa14m8r5v6p"]
 
+[ext_resource type="FontFile" uid="uid://clhakv5m88yni" path="res://Font/NanoDyongSong.ttf" id="1_ayd0t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_da7u3"]
+bg_color = Color(0.0049614143, 0.28077394, 0.781889, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6h11"]
+bg_color = Color(0.9456398, 0.8762086, 0.77894944, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qrp1q"]
+bg_color = Color(0.91764706, 0.90588236, 0.84705883, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0768358, 0.07683583, 0.07683576, 1)
+shadow_size = 7
+
 [node name="InputWrongTryAgain!" type="Control" unique_id=1274572267]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +31,75 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="边框" type="Panel" parent="." unique_id=155727900]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 544.0
+offset_top = 280.0
+offset_right = -544.0
+offset_bottom = -270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_da7u3")
+
+[node name="Label" type="Label" parent="边框" unique_id=121181139]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 14.0
+offset_right = 261.0
+offset_bottom = 102.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7058824)
+theme_override_fonts/font = ExtResource("1_ayd0t")
+theme_override_font_sizes/font_size = 80
+text = "提示"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=603644013]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -146.0
+offset_right = 400.0
+offset_bottom = 254.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_l6h11")
+
+[node name="Title" type="Label" parent="Panel" unique_id=1701019817]
+layout_mode = 1
+offset_left = 68.0
+offset_top = 50.0
+offset_right = 813.0
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+theme_override_fonts/font = ExtResource("1_ayd0t")
+theme_override_font_sizes/font_size = 60
+text = "输入有误，请再试一次！"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Panel" unique_id=1681068427]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 252.0
+offset_top = -154.0
+offset_right = -316.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.07683582, 0.07683582, 0.07683582, 1)
+theme_override_fonts/font = ExtResource("1_ayd0t")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_qrp1q")
+text = "确定"

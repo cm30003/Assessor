@@ -1,5 +1,5 @@
 [style name="default_style"]
-[background arg="res://2D/backgrounds/office1.png" fade="0.0"]
+[background arg="res://2D/backgrounds/office1.png" fade="1.5"]
 join 伊利斯 center [animation="Fade In"]
 伊利斯: 很顺利，不愧是我看好的人。通过你的工作，我们已经能判断该实体的危险程度和大致的地理位置了，已经有外勤特工正在前往该地点了，做的好，对于第一天上班已经很不错了。
 我: 外勤特工直接去的话，不会有什么危险吗？
@@ -7,3 +7,4 @@ join 伊利斯 center [animation="Fade In"]
 我: 说到这个，我还想问下，据我观察，我这工位之前是不是有个员工出意外了？
 我问出这个问题的时候，仿佛空气突然凝固了下来，伊莉丝突然陷入了沉默。
 伊利斯: 你听谁说的？我们这从来没有其他员工，更没有出过什么意外。
+[wait time="1.5"]

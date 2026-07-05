@@ -1,4 +1,4 @@
-[background arg="res://2D/backgrounds/room1.png" fade="0.0"]
+[background arg="res://2D/backgrounds/room1.png" fade="1.5"]
 [style name="default_style"]
 audio music "res://music/BGM1.mp3"
 我: 终于完事了，好像搞定了。
@@ -9,4 +9,5 @@ audio music "res://music/BGM1.mp3"
 我: 马上就去做！
 就这样这工作做了一遍又一遍，到天黑也没做完，到最后也不知道具体问题出在了什么上。
 可能我是真的不适合这段工作吧。
+[wait time="1.5"]
 [signal arg="chapter_1_bad_end"]

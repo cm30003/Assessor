@@ -8,6 +8,10 @@ const LOADING_CURSOR = preload("res://Scene/loading_cursor.tscn")
 # 抽帧渐入黑幕动画
 const FADE_IN = preload("res://Scene/fade_in.tscn")
 
+# chapter3 特殊场景
+const INPUT_WRONG_SCENE = preload("res://Scene/Input_Wrong_TryAgain!.tscn")
+const STOP_PROGRAM_SCENE = preload("res://Scene/Stop_Program_UI.tscn")
+
 # 子节点名称 -> 对应独立场景的映射表
 const SCENE_MAP = {
 	"判断程序": preload("res://Scene/judgment_page.tscn"),
@@ -63,6 +67,12 @@ var _is_start_panel_open := false
 ## 当前所处的章节标识
 var _current_chapter: String = "chapter1.1"
 
+## chapter3 真结局条件：是否已搜索过秘密关键词
+var _has_searched_secret := false
+
+## 触发真结局的秘密关键词列表（大小写不敏感）
+const SECRET_KEYWORDS := ["伊莉丝0501", "IRISI0501", "0501"]
+
 ## 运行时缓存的当前章节数据（从 JSON 加载）
 var _current_text_db: Dictionary = {}
 var _current_judgment_data: Array = []
@@ -87,16 +97,29 @@ func _load_chapter_flow() -> void:
 			file.close()
 
 
-## 播放流程中的 timeline 列表（跳过不存在的文件）
+## 播放流程中的 timeline 列表（跳过不存在的文件），播完后自动黑屏过渡
 func _play_timelines(list: Array) -> void:
+	if list.is_empty():
+		return
 	for path in list:
 		if ResourceLoader.exists(path):
 			Dialogic.start(path)
 			await Dialogic.timeline_ended
+	# 黑屏过渡动画
+	await _black_transition()
+
+
+## 黑屏过渡：覆盖全屏黑色 → 抽帧渐隐 → 揭示新场景
+func _black_transition() -> void:
+	var fade = FADE_IN.instantiate()
+	add_child(fade)
+	move_child(fade, $ColorRect.get_index())
+	await fade.tree_exited
 
 ## 从 JSON 文件加载指定章节的数据
 func _load_chapter_data(chapter_key: String) -> void:
 	_current_chapter = chapter_key
+	_has_searched_secret = false
 	var base := DATA_BASE_PATH + chapter_key + "/"
 
 	# 加载信息库数据
@@ -244,11 +267,77 @@ func _on_judgment_submitted(passed: bool):
 		else:
 			_load_chapter_data(_current_chapter)
 	else:
+		# chapter3 失败特殊处理：弹出提示窗口，不播放 timeline
+		if _current_chapter == "chapter3":
+			_show_input_wrong_popup()
+			return
+
 		# 播放失败后的 timeline 列表
 		var timelines: Array = entry.get("on_fail", [])
 		await _play_timelines(timelines)
 
 		_load_chapter_data(_current_chapter)
+
+
+## 信息库搜索时调用，检测是否命中了真结局关键词
+func _on_info_keyword_searched(keyword: String):
+	var upper := keyword.to_upper()
+	for kw in SECRET_KEYWORDS:
+		if upper == kw.to_upper() or upper.contains(kw.to_upper()):
+			_has_searched_secret = true
+			break
+
+
+## 打开终止程序 UI（chapter3 真结局入口）
+func _open_stop_program():
+	if _is_loading:
+		return
+	_is_loading = true
+
+	var popup := STOP_PROGRAM_SCENE.instantiate()
+	add_child(popup)
+	move_child(popup, get_child_count() - 1)
+
+	# 手动查找并连接关闭按钮
+	var close_btn := popup.get_node_or_null("Panel/CloseButton")
+	if close_btn and close_btn is Button:
+		close_btn.pressed.connect(func():
+			popup.queue_free()
+			_is_loading = false
+		)
+
+	# 手动查找并连接停止程序按钮
+	var stop_btn := popup.get_node_or_null("Panel/StopProgram")
+	if stop_btn:
+		if stop_btn is Button:
+			stop_btn.pressed.connect(_on_true_ending_triggered)
+		else:
+			# 如果不是 Button，尝试用 gui_input
+			stop_btn.gui_input.connect(func(event: InputEvent):
+				if event is InputEventMouseButton and event.pressed:
+					_on_true_ending_triggered()
+			)
+
+
+func _on_true_ending_triggered():
+	if ResourceLoader.exists("res://Timelines/chapter3_true_ended.dtl"):
+		Dialogic.start("res://Timelines/chapter3_true_ended.dtl")
+		await Dialogic.timeline_ended
+	get_tree().quit()
+
+
+## 弹出判断错误提示窗口（chapter3 失败时）
+func _show_input_wrong_popup():
+	var popup := INPUT_WRONG_SCENE.instantiate()
+	add_child(popup)
+	move_child(popup, get_child_count() - 1)
+
+	# 手动查找并连接关闭按钮
+	var close_btn := popup.get_node_or_null("Panel/CloseButton")
+	if close_btn and close_btn is Button:
+		close_btn.pressed.connect(func():
+			popup.queue_free()
+		)
 
 
 # ═══════════════════════════════════════════
@@ -279,6 +368,12 @@ func _open_item_from_icon(item: TextureRect):
 	var item_name = _get_item_name(item)
 	if item_name == "":
 		return
+
+	# chapter3 真结局：已搜索秘密关键词 → 拦截"禁止打开"
+	if item_name == "禁止打开" and _current_chapter == "chapter3" and _has_searched_secret:
+		_open_stop_program()
+		return
+
 	# 页面已存在（未关闭）
 	if _open_pages.has(item_name):
 		var p = _open_pages[item_name]
@@ -360,6 +455,7 @@ func _open_item_scene(item_name: String):
 		"信息库":
 			if not _current_text_db.is_empty():
 				instance.text_db = _current_text_db
+			instance.keyword_searched.connect(_on_info_keyword_searched)
 		"判断程序":
 			if not _current_judgment_data.is_empty():
 				instance.item_data = _current_judgment_data
@@ -423,6 +519,12 @@ func _on_bottom_bar_button_pressed(button: Button):
 	var item_name = BOTTOM_BAR_MAP.get(button.name)
 	if item_name == null:
 		return
+
+	# chapter3 真结局：已搜索秘密关键词 → 拦截"禁止打开"
+	if item_name == "禁止打开" and _current_chapter == "chapter3" and _has_searched_secret:
+		_open_stop_program()
+		return
+
 	# 页面已存在（未关闭）
 	if _open_pages.has(item_name):
 		# 如果是最小化状态则恢复，否则不做任何事

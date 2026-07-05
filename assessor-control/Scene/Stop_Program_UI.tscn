@@ -1,5 +1,63 @@
 [gd_scene format=3 uid="uid://s641cdvv05s5"]
 
+[ext_resource type="FontFile" uid="uid://clhakv5m88yni" path="res://Font/NanoDyongSong.ttf" id="1_284g1"]
+
+[sub_resource type="GDScript" id="GDScript_284g1"]
+script/source = "extends Control
+
+signal stop_program
+signal closed
+
+
+func _ready():
+	var stop_btn := get_node_or_null(\"Panel/StopProgram\")
+	if stop_btn:
+		if stop_btn is Button:
+			stop_btn.pressed.connect(_on_stop_program)
+		else:
+			stop_btn.gui_input.connect(_on_stop_clicked)
+
+	var close_btn := get_node_or_null(\"Panel/CloseButton\")
+	if close_btn and close_btn is Button:
+		close_btn.pressed.connect(_on_close)
+
+
+func _on_stop_program():
+	stop_program.emit()
+
+
+func _on_stop_clicked(event: InputEvent):
+	if event is InputEventMouseButton and event.pressed:
+		stop_program.emit()
+
+
+func _on_close():
+	closed.emit()
+	queue_free()
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42qit"]
+bg_color = Color(0.0049614143, 0.28077394, 0.781889, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eg0yk"]
+bg_color = Color(0.9456398, 0.8762086, 0.77894944, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxsj3"]
+bg_color = Color(0.91764706, 0.90588236, 0.84705883, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0768358, 0.07683583, 0.07683576, 1)
+shadow_size = 7
+
 [node name="StopProgramUi" type="Control" unique_id=1735015168]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +65,94 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = SubResource("GDScript_284g1")
+
+[node name="边框" type="Panel" parent="." unique_id=580105046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 544.0
+offset_top = 280.0
+offset_right = -544.0
+offset_bottom = -270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_42qit")
+
+[node name="Label" type="Label" parent="边框" unique_id=2039277246]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 14.0
+offset_right = 261.0
+offset_bottom = 102.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7058824)
+theme_override_fonts/font = ExtResource("1_284g1")
+theme_override_font_sizes/font_size = 80
+text = "提示"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=1335194379]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -146.0
+offset_right = 400.0
+offset_bottom = 254.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_eg0yk")
+
+[node name="Title" type="Label" parent="Panel" unique_id=1402311804]
+layout_mode = 1
+offset_left = 68.0
+offset_top = 74.0
+offset_right = 800.0
+offset_bottom = 147.0
+theme_override_colors/font_color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+theme_override_fonts/font = ExtResource("1_284g1")
+theme_override_font_sizes/font_size = 60
+text = "是否终止该项目？"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Panel" unique_id=1316404552]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 460.0
+offset_top = -154.0
+offset_right = -108.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.07683582, 0.07683582, 0.07683582, 1)
+theme_override_fonts/font = ExtResource("1_284g1")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_lxsj3")
+text = "否"
+
+[node name="StopProgram" type="Button" parent="Panel" unique_id=757767902]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = -154.0
+offset_right = -500.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.07683582, 0.07683582, 0.07683582, 1)
+theme_override_fonts/font = ExtResource("1_284g1")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_lxsj3")
+text = "是"

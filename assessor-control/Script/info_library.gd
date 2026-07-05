@@ -2,6 +2,7 @@ extends Control
 
 signal minimized
 signal closed
+signal keyword_searched(keyword: String)
 
 # 搜索关键词 → 文本内容映射表（可自由增删）
 @export var text_db := {
@@ -32,6 +33,8 @@ func _on_search_submitted(text: String):
 	var trimmed := text.strip_edges()
 	if trimmed == "":
 		return
+
+	keyword_searched.emit(trimmed)
 
 	if text_db.has(trimmed):
 		var entry = text_db[trimmed]

@@ -23,6 +23,7 @@ signal closed
 @onready var safe_btn: Button = $Panel/ButtonContainer/SafeButton
 @onready var unsafe_btn: Button = $Panel/ButtonContainer/UnsafeButton
 @onready var Quit_btn: Button = $Panel/Top_Line/Quit_Button
+@onready var min_btn: Button = $Panel/Top_Line/minimization_Button
 
 # ---- 状态 ----
 var current_index: int = 1
@@ -81,6 +82,7 @@ func _connect_signals():
 	unsafe_btn.pressed.connect(_on_unsafe)
 	submit_btn.pressed.connect(_on_submit)
 	Quit_btn.pressed.connect(_Quit)
+	min_btn.pressed.connect(func(): minimized.emit())
 
 # ========== 更新显示 ==========
 func _update_all():
