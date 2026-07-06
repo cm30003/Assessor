@@ -1,7 +1,7 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1783252575
+::res://::1783266419
 Computer_BackImage_Center_Text.tres::Theme::8688070638296649845::1783148060::0::1::::<><><>0<>0<><>::uid://w3hd8chsmwal::::res://Font/思源宋体/SOURCEHANSERIFCN-BOLD-2.OTF<>uid://jlh5ibeyb0rw::::res://Font/思源宋体/SOURCEHANSERIFCN-MEDIUM-6.OTF
-export_presets.cfg::TextFile::-1::1783148062::0::1::::<><><>0<>0<><>::
+export_presets.cfg::TextFile::-1::1783252724::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1547665182542700496::1783148062::1783148614::1::::<><><>0<>0<>3399fab14510100f4ab9aeb9f6e7a6f3<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://2D/::1783248528
 2CFD04FC0148719FF077E6DD11610B01.png::CompressedTexture2D::3647007494599520064::1783223728::1783223729::1::::<><><>0<>0<>2eadddcbebf88093f2c2449915db3640<>res://.godot/imported/2CFD04FC0148719FF077E6DD11610B01.png-ab2e7152559745048df7f9f392347b1a.ctex::
@@ -22,7 +22,7 @@ x（White）.png::CompressedTexture2D::7685281446043413825::1783148060::17831486
 桌面图标 邮箱.png::CompressedTexture2D::4652169355947901871::1783223741::1783223742::1::::<><><>0<>0<>6ed5ecc5bfb6c9db44a42808eaff0e03<>res://.godot/imported/桌面图标 邮箱.png-1e7bd0642ca3e1a6d7516c9f2033b35d.ctex::
 纯白背景.png::CompressedTexture2D::5459743417389788239::1783223742::1783223743::1::::<><><>0<>0<>f61b3913838cd071dc772dacfb557641<>res://.godot/imported/纯白背景.png-c505026e3b7637f04ddbc5c425857a28.ctex::
 邮箱背景.png::CompressedTexture2D::1512838602116727375::1783148060::1783148616::1::::<><><>0<>0<>846c25d4374593a364175213c4d7496d<>res://.godot/imported/邮箱背景.png-2898a1ef598a07d65bee7479010e0cd7.ctex::
-::res://2D/backgrounds/::1783252358
+::res://2D/backgrounds/::1783252578
 11.png::CompressedTexture2D::5481453345435743201::1783223805::1783223806::1::::<><><>0<>0<>ddff3917ba8cc58ab0b16a2fc19be724<>res://.godot/imported/11.png-4ca979ad077673f7f2ad7e13128bb6c7.ctex::
 992653160C772623C6C32B56A140C3CB.png::CompressedTexture2D::614728317952676766::1783251255::1783252578::1::::<><><>0<>0<>3fb3e8d8ce8190a8675c26b9b0e23c30<>res://.godot/imported/992653160C772623C6C32B56A140C3CB.png-ba9641dfbea36c6622d13ac1e8cb0ffa.ctex::
 a2.png::CompressedTexture2D::1688071435681066853::1783223806::1783223807::1::::<><><>0<>0<>6ab90ee542a1c95a567be5b3063975d1<>res://.godot/imported/a2.png-522cea3d582bffb1e482ebaf0f28a535.ctex::
@@ -59,7 +59,7 @@ MAnager2-3.png::CompressedTexture2D::1864436020066003790::1783248542::1783248542
 MAnager3-1.png::CompressedTexture2D::8543266375954733075::1783248542::1783248542::1::::<><><>0<>0<>1ead9ffdc5401c614478a1dc5b1b09c8<>res://.godot/imported/MAnager3-1.png-f1d19f4fcb51ae81d60a9ff5464257fc.ctex::
 MAnager3-2.png::CompressedTexture2D::5302213534347705749::1783248542::1783248542::1::::<><><>0<>0<>631d6f722cf0a82f3f79e0395fe3df2f<>res://.godot/imported/MAnager3-2.png-05d97891ebe7f14f01f64dc253f4dafc.ctex::
 MAnager3-3.png::CompressedTexture2D::7178142366663518722::1783248542::1783248499::1::::<><><>0<>0<>57776b1302a0cc5f18fb833d8661dced<>res://.godot/imported/MAnager3-3.png-718b8cae710d41cf0afca29ec985aec0.ctex::
-::res://2D/characters/希梅娜/::1783252330
+::res://2D/characters/希梅娜/::1783252578
 guard1-1.png::CompressedTexture2D::7128761924809270442::1783252237::1783148617::1::::<><><>0<>0<>37cf528402242e98d069a90c1e6ee0a6<>res://.godot/imported/guard1-1.png-bdc498eb3ea0bd2abefbc271e4411383.ctex::
 guard1-2.png::CompressedTexture2D::8748429060002934147::1783252234::1783252578::1::::<><><>0<>0<>5f3b6587d07c926f5564e3865b111158<>res://.godot/imported/guard1-2.png-88f58acbd0a7ac313fad5caa1a353d70.ctex::
 guard1-3.png::CompressedTexture2D::7563709091955403923::1783252241::1783148615::1::::<><><>0<>0<>5e577c5d1431ec48aaebe0d21b1bf45a<>res://.godot/imported/guard1-3.png-d928a5fdee6f4fade9c0f0d4c69023d5.ctex::
@@ -736,22 +736,22 @@ XP电脑_双击.wav::AudioStreamWAV::460004148646189747::1783148060::1783148617:
 邮箱.dch::Resource/DialogicCharacter::6457473324293714472::1783148060::0::1::::<><>uid://bbea0efx0ybu7<>0<>0<><>::res://2D/桌面图标 邮箱.png
 金.dch::Resource/DialogicCharacter::5669549969830386979::1783148060::0::1::::<><>uid://bbea0efx0ybu7<>0<>0<><>::res://2D/characters/金/上班族1-1.png<>res://2D/characters/金/上班族1-2.png<>res://2D/characters/金/上班族1-3.png<>res://2D/characters/金/上班族2-1.png<>res://2D/characters/金/上班族2-2.png<>res://2D/characters/金/上班族2-3.png<>res://2D/characters/金/上班族3-1.png<>res://2D/characters/金/上班族3-2.png<>res://2D/characters/金/上班族3-3.png
 ::res://Data/::1783237923
-chapter_flow.json::JSON::-1::1783237923::0::1::::<><><>0<>0<><>::
+chapter_flow.json::JSON::-1::1783266133::0::1::::<><><>0<>0<><>::
 ::res://Data/chapter1.1/::1783241292
 info_library.json::JSON::-1::1783241292::0::1::::<><><>0<>0<><>::
-judgment_page.json::JSON::-1::1783234875::0::1::::<><><>0<>0<><>::
+judgment_page.json::JSON::-1::1783266133::0::1::::<><><>0<>0<><>::
 operation_page.json::JSON::-1::1783179718::0::1::::<><><>0<>0<><>::
 ::res://Data/chapter1.2/::1783241292
 info_library.json::JSON::-1::1783241292::0::1::::<><><>0<>0<><>::
-judgment_page.json::JSON::-1::1783234875::0::1::::<><><>0<>0<><>::
+judgment_page.json::JSON::-1::1783266133::0::1::::<><><>0<>0<><>::
 operation_page.json::JSON::-1::1783233599::0::1::::<><><>0<>0<><>::
 ::res://Data/chapter2/::1783242348
 info_library.json::JSON::-1::1783242348::0::1::::<><><>0<>0<><>::
-judgment_page.json::JSON::-1::1783234875::0::1::::<><><>0<>0<><>::
+judgment_page.json::JSON::-1::1783266133::0::1::::<><><>0<>0<><>::
 operation_page.json::JSON::-1::1783233599::0::1::::<><><>0<>0<><>::
 ::res://Data/chapter3/::1783243027
 info_library.json::JSON::-1::1783243027::0::1::::<><><>0<>0<><>::
-judgment_page.json::JSON::-1::1783239553::0::1::::<><><>0<>0<><>::
+judgment_page.json::JSON::-1::1783266133::0::1::::<><><>0<>0<><>::
 operation_page.json::JSON::-1::1783239271::0::1::::<><><>0<>0<><>::
 ::res://Font/::1783148613
 NanoDyongSong.ttf::FontFile::5559388299547160634::1783148060::1783148613::1::::<><><>0<>0<>da33a4bd34b983a579ce715ae399b5eb<>res://.godot/imported/NanoDyongSong.ttf-7714e994f98d97250afc7644575ffa11.fontdata::
@@ -767,24 +767,24 @@ BGM5.mp3::AudioStreamMP3::7962570719509732720::1783226077::1783227185::1::::<><>
 BGM6.mp3::AudioStreamMP3::7844765782383347911::1783226092::1783227185::1::::<><><>0<>0<>a77e34bd1c692de62bfdf92ad9771c01<>res://.godot/imported/BGM6.mp3-02d4bed34631b28f04ba21d9849ac544.mp3str::
 BGM7.mp3::AudioStreamMP3::6552261778728023087::1783226106::1783227185::1::::<><><>0<>0<>7dd1b212e2281341585b3d6d6fa093b4<>res://.godot/imported/BGM7.mp3-4cf8f8989e4b097f78b8a432acbe32cf.mp3str::
 readme.txt::TextFile::-1::1783226107::0::1::::<><><>0<>0<><>::
-::res://Scene/::1783250479
+::res://Scene/::1783252676
 control.tscn::PackedScene::2185058960379818064::1783233599::0::1::::<><><>0<>0<><>::uid://cd84isryyf5vo::::res://Script/control.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://ckm2agw1qo2mc::::res://Audio/BGM/Painting Room.mp3<>uid://dv1tivx7sl6b6::::res://Computer_BackImage_Center_Text.tres<>uid://gs3g3q352j0f::::res://Audio/SFX/XP电脑_双击.wav<>uid://wbx24ji4gaps::::res://icon.svg<>uid://dq7ixtwviuwoh::::res://2D/283AF8FCA3B9C4B0634A38232DD3CA74.png<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://cph48m1fxxu7x::::res://2D/喇叭.png<>uid://b4nliexd2dor5::::res://2D/桌面图标 判断程序.png<>uid://caaqk4h5ni5pl::::res://2D/桌面图标 资料库 10X10.png<>uid://b7jssxls7qjpn::::res://2D/桌面图标 邮箱.png<>uid://dk4qtallwh4sq::::res://2D/桌面图标 禁止.png<>uid://cofifbox3mxwt::::res://2D/Desk_Icon/开始图标.png<>uid://bvi7j1kuh1331::::res://Shader/Televison.tres
 fade_in.tscn::PackedScene::3469034165210356286::1783166590::0::1::::<><><>0<>0<><>::res://Script/fade_in.gd
 forbidden_access.tscn::PackedScene::571024595730927094::1783249477::0::1::::<><><>0<>0<><>::uid://d8e4yag31egu::::res://Script/forbidden_access.gd<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://dhq2py0l4plbl::::res://2D/x（White）.png
 info_library.tscn::PackedScene::17314024593205810::1783148060::0::1::::<><><>0<>0<><>::uid://bvaveohk8lvo2::::res://Script/info_library.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://cp4lxa3lpqogn::::res://2D/搜索.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg
 Input_Wrong_TryAgain!.tscn::PackedScene::677163877211232161::1783250242::0::1::::<><><>0<>0<><>::uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf
-judgment_page.tscn::PackedScene::7287462588285337558::1783243027::0::1::::<><><>0<>0<><>::uid://cy0oup7wpjh7v::::res://Script/judgment_page_simple.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf
+judgment_page.tscn::PackedScene::7287462588285337558::1783252676::0::1::::<><><>0<>0<><>::uid://cy0oup7wpjh7v::::res://Script/judgment_page_simple.gd<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf
 loading_cursor.tscn::PackedScene::8786724387367217341::1783148060::0::1::::<><><>0<>0<><>::uid://drymipm2erhml::::res://Script/loading_cursor.gd<>uid://cht23gjjdulr8::::res://2D/加载中.png
-operation_page.tscn::PackedScene::6228997388743149207::1783227196::0::1::::<><><>0<>0<><>::uid://5dnu3v6ljvqu::::res://Script/operation_page_simple.gd<>uid://vs3h30lmlded::::res://2D/邮箱背景.png<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://br7vxe1mn34me::::res://2D/2CFD04FC0148719FF077E6DD11610B01.png
+operation_page.tscn::PackedScene::6228997388743149207::1783266133::0::1::::<><><>0<>0<><>::uid://5dnu3v6ljvqu::::res://Script/operation_page_simple.gd<>uid://vs3h30lmlded::::res://2D/邮箱背景.png<>uid://cj10f86ptqkrv::::res://2D/纯白背景.png<>uid://cfxgbjhjfct0o::::res://2D/X.png<>uid://ddbf2u04doa4l::::res://2D/最小化.svg<>uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf<>uid://br7vxe1mn34me::::res://2D/2CFD04FC0148719FF077E6DD11610B01.png
 Stop_Program_UI.tscn::PackedScene::1329202229956529138::1783250479::0::1::::<><><>0<>0<><>::uid://clhakv5m88yni::::res://Font/NanoDyongSong.ttf
 ::res://Script/::1783250457
-control.gd::GDScript::5053308416130470328::1783251460::0::1::::<>Control<><>0<>0<><>::
+control.gd::GDScript::5053308416130470328::1783266133::0::1::::<>Control<><>0<>0<><>::
 fade_in.gd::GDScript::3847076414334020903::1783148060::0::1::::<>Control<><>0<>0<><>::
 forbidden_access.gd::GDScript::278986913663837760::1783148060::0::1::::<>Control<><>0<>0<><>::
-info_library.gd::GDScript::3861669346754939827::1783248713::0::1::::<>Control<><>0<>0<><>::
-judgment_page_simple.gd::GDScript::6509869650631282921::1783251021::0::1::::<>Control<><>0<>0<><>::
+info_library.gd::GDScript::3861669346754939827::1783266134::0::1::::<>Control<><>0<>0<><>::
+judgment_page_simple.gd::GDScript::6509869650631282921::1783266134::0::1::::<>Control<><>0<>0<><>::
 loading_cursor.gd::GDScript::8402761156908408679::1783148061::0::1::::<>Control<><>0<>0<><>::
-operation_page_simple.gd::GDScript::2112684983705485984::1783222097::0::1::::<>Control<><>0<>0<><>::
+operation_page_simple.gd::GDScript::2112684983705485984::1783266134::0::1::::<>Control<><>0<>0<><>::
 ::res://Script/Manager/::1783166657
 AudioManager.gd::GDScript::3614277980095686865::1783148060::0::1::::<>Node<><>0<>0<><>::
 Event_Bus.gd::GDScript::115248022253034878::1783148060::0::1::::<>Node<><>0<>0<><>::
